@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf7f1">
+<title>VERDIX Rewards | نقاطي ومكافآتي</title>
+<style>
+:root{--ink:#102d27;--muted:#61766e;--green:#087e62;--paper:#f5faf6;--line:#dce9e1;--white:#fff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 5%,#dff5e8,transparent 32%),var(--paper);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6}.wrap{width:min(1060px,calc(100% - 32px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-weight:950;letter-spacing:.15em;font-size:1.15rem}.mark{display:inline-grid;place-items:center;width:34px;height:34px;background:linear-gradient(145deg,#078667,#b5e36b);border-radius:12px;color:white;margin-left:7px}.nav a{color:var(--green);text-decoration:none;font-weight:700}.hero{padding:35px 0 20px}.eyebrow{color:var(--green);font-weight:800;font-size:.8rem;letter-spacing:.08em}.hero h1{font-size:clamp(2rem,4vw,3.3rem);margin:8px 0;line-height:1.15}.hero p{color:var(--muted);max-width:650px}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 50px #173c2b10}.auth{max-width:530px;margin:25px 0}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-weight:750;font-size:.88rem}.field input{border:1px solid var(--line);padding:12px;border-radius:12px;font:inherit;direction:ltr;text-align:left;background:#fbfdfb}.btn{border:0;border-radius:999px;padding:12px 20px;background:var(--green);color:white;font-weight:800;cursor:pointer;font:inherit}.btn.secondary{background:#e7f4eb;color:var(--green)}.msg{min-height:24px;color:var(--green);font-size:.9rem;margin-top:10px}.hidden{display:none!important}.dashboard{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin:25px 0 60px}.balance{background:#103b31;color:white;border:0;display:flex;flex-direction:column;justify-content:center;min-height:190px}.balance small{color:#c1d9ce}.balance strong{font-size:3rem;color:#c3ed8a;line-height:1.2}.content{display:grid;gap:16px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.muted{color:var(--muted)}.item{border-top:1px solid var(--line);padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.item:first-child{border-top:0}.pill{background:#e5f5ec;color:var(--green);border-radius:999px;padding:4px 9px;font-size:.78rem}.empty{color:var(--muted);padding:12px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.85rem}@media(max-width:760px){.dashboard,.cols{grid-template-columns:1fr}.card{padding:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><a class="brand" href="/"><span class="mark">↻</span>VERDIX</a><a href="/">العودة للموقع ←</a></header>
+<section class="hero"><div class="eyebrow">VERDIX REWARDS</div><h1>كل إيداع يقربك من مكافأة.</h1><p>سجّل برقم هاتفك لمتابعة رصيد النقاط وسجل الإيداعات والمكافآت المرتبطة بحسابك. يلزم تفعيل مزود الرسائل النصية لإرسال رمز الدخول الفعلي.</p></section>
+<section id="authCard" class="card auth">
+<h2 style="margin-top:0">الدخول برقم الهاتف</h2>
+<div class="field"><label for="phone">رقم الهاتف بالصيغة الدولية</label><input id="phone" placeholder="+968XXXXXXXX" autocomplete="tel" maxlength="20"></div>
+<div class="field hidden" id="otpField"><label for="otp">رمز التحقق</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز"></div>
+<div class="field hidden" id="nameField"><label for="fullName">الاسم الكامل</label><input id="fullName" maxlength="120" placeholder="الاسم"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="sendOtp">إرسال رمز الدخول</button><button class="btn secondary hidden" id="verifyOtp">تحقق ودخول</button></div>
+<div class="msg" id="authMsg" role="status" aria-live="polite"></div>
+<p class="muted" style="font-size:.8rem;margin-bottom:0">لا يتم عرض نقاط أو عمليات تجريبية على أنها بيانات حقيقية.</p>
+</section>
+<section id="dashboard" class="dashboard hidden">
+<div class="card balance"><small>رصيد النقاط الحالي</small><strong id="balance">—</strong><small id="memberName">حساب VERDIX</small><button class="btn secondary" style="align-self:flex-start;margin-top:16px" id="signOut">تسجيل الخروج</button></div>
+<div class="content">
+<div class="cols">
+<div class="card"><div class="panel-title"><h3 style="margin:0">آخر الإيداعات</h3><span class="pill">سجل الحساب</span></div><div id="deposits" class="muted">لا توجد إيداعات بعد.</div></div>
+<div class="card"><div class="panel-title"><h3 style="margin:0">المكافآت</h3><span class="pill">كتالوج الشركاء</span></div><div id="rewards" class="muted">لا توجد مكافآت منشورة حاليًا.</div></div>
+</div>
+<div class="card"><div class="panel-title"><h3 style="margin:0">عمليات الاستبدال</h3><span class="pill">سجل النقاط</span></div><div id="redemptions" class="muted">لا توجد عمليات استبدال بعد.</div></div>
+</div>
+</section>
+<footer class="footer">© <span id="year"></span> VERDIX · Waste Less. Value More.</footer>
+</div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+document.getElementById('year').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+let supabase=null, currentPhone='';
+function status(message,error=false){$('authMsg').textContent=message;$('authMsg').style.color=error?'#a33':'var(--green)';}
+function displayRows(target,rows,formatter,empty){const el=$(target);el.replaceChildren();if(!rows||!rows.length){el.textContent=empty;el.className='empty';return;}el.className='';for(const row of rows){const item=document.createElement('div');item.className='item';const left=document.createElement('span');left.textContent=formatter(row);const right=document.createElement('small');right.className='muted';right.textContent=row.created_at?new Date(row.created_at).toLocaleDateString('ar-OM'):'';item.append(left,right);el.append(item);}}
+async function init(){try{const cfg=await fetch('/api/config').then(r=>r.json());if(!cfg.configured){status('إعداد اتصال قاعدة البيانات لم يكتمل على الخادم.',true);$('sendOtp').disabled=true;return;}supabase=createClient(cfg.supabaseUrl,cfg.publishableKey);const {data:{session}}=await supabase.auth.getSession();if(session)await showDashboard(session.user);}catch(e){status('تعذر تهيئة اتصال الحساب.',true);}}
+$('sendOtp').addEventListener('click',async()=>{currentPhone=$('phone').value.trim();if(!/^\+[1-9]\d{7,14}$/.test(currentPhone)){status('أدخل رقمًا دوليًا صحيحًا مثل +968XXXXXXXX.',true);return;}if(!supabase){status('اتصال قاعدة البيانات غير جاهز.',true);return;}$('sendOtp').disabled=true;status('جارٍ طلب رمز التحقق...');const {error}=await supabase.auth.signInWithOtp({phone:currentPhone,options:{channel:'sms'}});$('sendOtp').disabled=false;if(error){status('تعذر إرسال الرمز: '+error.message,true);return;}$('otpField').classList.remove('hidden');$('nameField').classList.remove('hidden');$('verifyOtp').classList.remove('hidden');$('sendOtp').classList.add('secondary');status('تم طلب الرمز. تحقق من هاتفك وأدخل الرمز والاسم. إذا لم تصلك رسالة، يلزم إعداد مزود SMS في Supabase.');});
+$('verifyOtp').addEventListener('click',async()=>{const token=$('otp').value.trim();const fullName=$('fullName').value.trim();if(!token||fullName.length<2){status('أدخل رمز التحقق والاسم الكامل.',true);return;}$('verifyOtp').disabled=true;const {data,error}=await supabase.auth.verifyOtp({phone:currentPhone,token,type:'sms'});$('verifyOtp').disabled=false;if(error){status('تعذر التحقق من الرمز: '+error.message,true);return;}const {error:profileError}=await supabase.from('profiles').upsert({id:data.user.id,full_name:fullName,phone_e164:currentPhone,preferred_locale:'ar'},{onConflict:'id'});if(profileError){status('تم تسجيل الدخول لكن تعذر حفظ الملف الشخصي: '+profileError.message,true);return;}await showDashboard(data.user);});
+async function showDashboard(user){$('authCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('memberName').textContent=user.phone||'عضو VERDIX';const [balance,deposits,rewards,redemptions]=await Promise.all([
+supabase.from('user_points_balances').select('points_balance').eq('user_id',user.id).maybeSingle(),
+supabase.from('deposits').select('id,material_code,measured_weight_kg,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(8),
+supabase.from('rewards').select('id,title_ar,title_en,points_cost,created_at').eq('is_active',true).order('created_at',{ascending:false}).limit(8),
+supabase.from('reward_redemptions').select('id,points_spent,status,redemption_code,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(8)
+]);
+$('balance').textContent=balance.error?'—':(balance.data?.points_balance??0).toLocaleString('ar-OM');
+displayRows('deposits',deposits.data||[],x=>(x.material_code||'إيداع')+' · '+(x.measured_weight_kg??'—')+' كجم · '+x.status,'لا توجد إيداعات مسجلة لهذا الحساب.');
+displayRows('rewards',rewards.data||[],x=>(x.title_ar||x.title_en||'مكافأة')+' · '+x.points_cost+' نقطة','لا توجد مكافآت منشورة حاليًا.');
+displayRows('redemptions',redemptions.data||[],x=>(x.points_spent||0)+' نقطة · '+x.status,'لا توجد عمليات استبدال لهذا الحساب.');
+}
+$('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();$('dashboard').classList.add('hidden');$('authCard').classList.remove('hidden');$('otpField').classList.add('hidden');$('nameField').classList.add('hidden');$('verifyOtp').classList.add('hidden');$('sendOtp').classList.remove('secondary');status('تم تسجيل الخروج.');});
+init();
+</script>
+</body></html>
