@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf7f1">
+<title>VERDIX Admin | لوحة الإدارة</title>
+<style>
+:root{--ink:#102d27;--muted:#61766e;--green:#087e62;--paper:#f5faf6;--line:#dce9e1}*{box-sizing:border-box}body{margin:0;background:var(--paper);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.6}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}.brand{font-weight:950;letter-spacing:.15em}.brand span{display:inline-grid;place-items:center;background:linear-gradient(145deg,#087e62,#b5e36b);color:white;width:34px;height:34px;border-radius:12px;margin-left:7px}.nav a{color:var(--green);font-weight:750;text-decoration:none}.hero{padding:30px 0 16px}.hero small{color:var(--green);font-weight:800;letter-spacing:.1em}.hero h1{font-size:clamp(2rem,4vw,3rem);margin:5px 0}.muted{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 40px #173c2b0b}.auth{max-width:500px;margin:20px 0 55px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-weight:750}.field input{padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;direction:ltr;text-align:left}.btn{border:0;border-radius:999px;padding:11px 18px;background:var(--green);color:white;font:inherit;font-weight:800;cursor:pointer}.msg{min-height:24px;color:var(--green);font-size:.9rem;margin-top:10px}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stat strong{font-size:2.2rem;display:block;color:var(--green)}.stat span{color:var(--muted);font-size:.86rem}.board{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:50px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:right;border-bottom:1px solid var(--line);padding:12px 10px;font-size:.88rem;vertical-align:middle}th{color:var(--muted);font-weight:800}select{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit}.notice{background:#fff8e7;border:1px solid #f1dfae;border-radius:14px;padding:13px;color:#725a1e;font-size:.88rem}.footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:.84rem}@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.card{padding:17px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="nav"><a class="brand" href="/"><span>↻</span>VERDIX ADMIN</a><a href="/">الموقع الرئيسي ←</a></header>
+<section class="hero"><small>SECURE OPERATIONS</small><h1>لوحة الإدارة</h1><p class="muted">مساحة تشغيل محمية. الوصول للبيانات يتطلب تسجيل دخول موثقًا وعضوية إدارية مضافة مسبقًا في قاعدة البيانات.</p></section>
+<section id="auth" class="card auth">
+<h2 style="margin-top:0">دخول الإدارة بالبريد الإلكتروني</h2>
+<div class="field"><label for="email">البريد الإداري</label><input id="email" type="email" autocomplete="email" placeholder="admin@your-domain.com"></div>
+<div class="field hidden" id="otpField"><label for="otp">رمز الدخول</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="رمز البريد"></div>
+<button class="btn" id="send">إرسال رمز الدخول</button> <button class="btn hidden" id="verify">تحقق</button>
+<div class="msg" id="message" role="status" aria-live="polite"></div>
+</section>
+<section id="app" class="hidden">
+<div class="notice">تنبيه: هذه لوحة تشغيل أولية. لا تُمنح صلاحية الإدارة تلقائيًا لأي حساب. يجب إضافة بريد المسؤول المعتمد إلى جدول admin_memberships من مالك قاعدة البيانات.</div>
+<div class="stats">
+<div class="card stat"><strong id="leadCount">—</strong><span>طلبات الشركات</span></div>
+<div class="card stat"><strong id="depositCount">—</strong><span>عمليات الإيداع</span></div>
+<div class="card stat"><strong id="binCount">—</strong><span>الحاويات المسجلة</span></div>
+<div class="card stat"><strong id="rewardCount">—</strong><span>المكافآت</span></div>
+</div>
+<div class="board">
+<div class="card">
+<div class="panel-head"><h2 style="margin:0">طلبات اهتمام الشركات</h2><button class="btn" id="refresh">تحديث</button></div>
+<div class="table-wrap"><table><thead><tr><th>الشركة</th><th>جهة التواصل</th><th>البريد</th><th>الهاتف</th><th>المدينة</th><th>الحالة</th></tr></thead><tbody id="leads"><tr><td colspan="6">جارٍ التحميل...</td></tr></tbody></table></div>
+</div>
+<div class="card"><h2 style="margin-top:0">إدارة الجلسة</h2><p id="role" class="muted"></p><button class="btn" id="logout">تسجيل الخروج</button></div>
+</div>
+</section>
+<footer class="footer">© <span id="year"></span> VERDIX · Admin access is logged and restricted by database policies.</footer>
+</div>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const $=id=>document.getElementById(id);$('year').textContent=new Date().getFullYear();
+let supabase=null,adminUser=null;
+function say(t,err=false){$('message').textContent=t;$('message').style.color=err?'#a33':'var(--green)';}
+async function init(){try{const cfg=await fetch('/api/config').then(r=>r.json());if(!cfg.configured){say('اتصال قاعدة البيانات غير مهيأ.',true);$('send').disabled=true;return;}supabase=createClient(cfg.supabaseUrl,cfg.publishableKey);const {data:{session}}=await supabase.auth.getSession();if(session)await authorize(session.user);}catch(e){say('تعذر تهيئة الدخول الآمن.',true);}}
+$('send').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){say('أدخل البريد الإلكتروني.',true);return;}const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/admin'}});if(error){say('تعذر إرسال الرمز: '+error.message,true);return;}$('otpField').classList.remove('hidden');$('verify').classList.remove('hidden');$('send').disabled=true;say('تم طلب رمز الدخول. تحقق من بريدك.');});
+$('verify').addEventListener('click',async()=>{const email=$('email').value.trim(),token=$('otp').value.trim();const {data,error}=await supabase.auth.verifyOtp({email,token,type:'email'});if(error){say('تعذر التحقق: '+error.message,true);return;}await authorize(data.user);});
+async function authorize(user){const {data:membership,error}=await supabase.from('admin_memberships').select('role').eq('user_id',user.id).maybeSingle();if(error||!membership){await supabase.auth.signOut();say('هذا الحساب لا يملك عضوية إدارة معتمدة. تواصل مع مالك VERDIX لإضافته.',true);return;}adminUser=user;$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('role').textContent='تم الدخول بصلاحية: '+membership.role+' · '+(user.email||'');await load();}
+async function load(){const [leads,deposits,bins,rewards]=await Promise.all([
+supabase.from('company_leads').select('id,company_name,contact_name,contact_email,contact_phone,city,status,created_at').order('created_at',{ascending:false}).limit(100),
+supabase.from('deposits').select('id',{count:'exact',head:true}),
+supabase.from('bins').select('id',{count:'exact',head:true}),
+supabase.from('rewards').select('id',{count:'exact',head:true})
+]);$('leadCount').textContent=leads.error?'—':(leads.data?.length??0);$('depositCount').textContent=deposits.error?'—':(deposits.count??0);$('binCount').textContent=bins.error?'—':(bins.count??0);$('rewardCount').textContent=rewards.error?'—':(rewards.count??0);
+const body=$('leads');body.replaceChildren();if(leads.error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='تعذر تحميل الطلبات: '+leads.error.message;tr.append(td);body.append(tr);return;}if(!leads.data?.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='لا توجد طلبات شركات حتى الآن.';tr.append(td);body.append(tr);return;}
+for(const row of leads.data){const tr=document.createElement('tr');for(const val of [row.company_name,row.contact_name,row.contact_email,row.contact_phone,row.city]){const td=document.createElement('td');td.textContent=val||'—';tr.append(td);}const td=document.createElement('td'),sel=document.createElement('select');for(const status of ['new','contacted','qualified','proposal','converted','closed']){const opt=document.createElement('option');opt.value=status;opt.textContent=status;opt.selected=status===row.status;sel.append(opt);}sel.addEventListener('change',async()=>{sel.disabled=true;const {error}=await supabase.from('company_leads').update({status:sel.value}).eq('id',row.id);sel.disabled=false;if(error){alert('تعذر تحديث الطلب: '+error.message);sel.value=row.status;}else row.status=sel.value;});td.append(sel);tr.append(td);body.append(tr);}
+}
+$('refresh').addEventListener('click',load);$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.reload();});
+init();
+</script>
+</body></html>
