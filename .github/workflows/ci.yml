@@ -1,0 +1,31 @@
+name: VERDIX checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check server syntax
+        run: node --check server.js
+      - name: Smoke test routes
+        run: |
+          node server.js &
+          APP_PID=$!
+          trap 'kill "$APP_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:10000/healthz >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:10000/healthz
+          curl -fsS http://127.0.0.1:10000/ >/dev/null
+          curl -fsS http://127.0.0.1:10000/rewards >/dev/null
+          curl -fsS http://127.0.0.1:10000/admin >/dev/null
