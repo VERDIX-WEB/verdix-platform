@@ -97,19 +97,19 @@ async function submitCompanyLead(payload) {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     throw Object.assign(new Error('Database connection is not configured'), { status: 503 });
   }
-  const response = await fetch(SUPABASE_URL + '/rest/v1/rpc/submit_company_lead', {
+  const response = await fetch(SUPABASE_URL + '/rest/v1/company_leads', {
     method: 'POST',
     headers: {
       apikey: SUPABASE_KEY,
       Authorization: 'Bearer ' + SUPABASE_KEY,
       'Content-Type': 'application/json',
-      Accept: 'application/json'
+      Prefer: 'return=minimal'
     },
     body: JSON.stringify(payload),
     signal: AbortSignal.timeout(10000)
   });
-  const body = await response.text();
   if (!response.ok) {
+    const body = await response.text();
     let reason = 'The request could not be saved';
     try {
       const parsed = JSON.parse(body);
@@ -119,9 +119,7 @@ async function submitCompanyLead(payload) {
     err.status = response.status >= 500 ? 502 : 400;
     throw err;
   }
-  let id = null;
-  try { id = JSON.parse(body); } catch {}
-  return id;
+  return true;
 }
 
 function serveFile(req, res, pathname) {
@@ -180,27 +178,27 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = await readJson(req);
       const payload = {
-        p_company_name: clean(body.companyName, 160),
-        p_contact_name: clean(body.contactName, 120),
-        p_contact_email: clean(body.email, 254).toLowerCase(),
-        p_contact_phone: clean(body.phone, 20),
-        p_company_type: clean(body.companyType, 80),
-        p_city: clean(body.city, 100),
-        p_estimated_bins: body.estimatedBins === '' || body.estimatedBins == null ? null : Number(body.estimatedBins),
-        p_notes: clean(body.notes, 2000)
+        company_name: clean(body.companyName, 160),
+        contact_name: clean(body.contactName, 120),
+        contact_email: clean(body.email, 254).toLowerCase(),
+        contact_phone: clean(body.phone, 20),
+        company_type: clean(body.companyType, 80),
+        city: clean(body.city, 100),
+        estimated_bins: body.estimatedBins === '' || body.estimatedBins == null ? null : Number(body.estimatedBins),
+        notes: clean(body.notes, 2000)
       };
-      if (!payload.p_company_name || !payload.p_contact_name || !payload.p_contact_email ||
-          !payload.p_contact_phone || !payload.p_company_type || !payload.p_city) {
+      if (!payload.company_name || !payload.contact_name || !payload.contact_email ||
+          !payload.contact_phone || !payload.company_type || !payload.city) {
         sendJson(res, 400, { error: 'Please complete all required fields.' });
         return;
       }
-      if (payload.p_estimated_bins !== null &&
+      if (payload.estimated_bins !== null &&
           (!Number.isInteger(payload.p_estimated_bins) || payload.p_estimated_bins < 0 || payload.p_estimated_bins > 100000)) {
         sendJson(res, 400, { error: 'Estimated bin count is invalid.' });
         return;
       }
-      const id = await submitCompanyLead(payload);
-      sendJson(res, 201, { success: true, id });
+      await submitCompanyLead(payload);
+      sendJson(res, 201, { success: true });
     } catch (error) {
       sendJson(res, error.status || 500, {
         error: error.status && error.status < 500 ? error.message : 'Unable to submit your request right now.'
