@@ -1,9 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-labelledby="title desc">
-<title id="title">VERDIX</title><desc id="desc">VERDIX circular economy brand mark and wordmark</desc>
-<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8eb7d"/><stop offset="1" stop-color="#087e62"/></linearGradient></defs>
-<rect x="0" y="0" width="92" height="92" rx="27" fill="#103b31"/>
-<path d="M23 24 43 68c2.7 6 10.2 6 13 0l20-44" fill="none" stroke="url(#leaf)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M48 50c2-17 18-29 31-29 0 17-9 29-25 33" fill="#b8eb7d"/>
-<path d="M50 57 68 39" stroke="#103b31" stroke-width="4" stroke-linecap="round"/>
-<text x="112" y="61" font-family="Arial,Helvetica,sans-serif" font-size="52" font-weight="900" letter-spacing="7" fill="#102d27">VERDIX</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t d">
+<title id="t">VERDIX symbol</title><desc id="d">Three teal and navy geometric arrows forming a circular recycling mark.</desc>
+<rect width="200" height="200" rx="34" fill="#fff"/>
+<path d="M92 18 153 53 131 67 91 44 66 58 45 45Z" fill="#08b7a5"/>
+<path d="M153 53 171 64 171 126 148 140 148 91 128 79Z" fill="#08b7a5"/>
+<path d="M148 140 108 164 108 190 170 154 170 126Z" fill="#08b7a5"/>
+<path d="M45 45 66 58 66 105 45 118Z" fill="#08b7a5"/>
+<path d="M45 118 66 105 91 120 91 145 66 131Z" fill="#08b7a5"/>
+<path d="M91 145 108 135 108 164 91 174 66 160 66 131Z" fill="#08b7a5"/>
+<path d="M66 58 91 44 111 56 85 71Z" fill="#12345a"/>
+<path d="M128 79 148 91 148 116 128 104Z" fill="#12345a"/>
+<path d="M66 105 91 120 91 145 66 131Z" fill="#12345a"/>
+<path d="M84 73 127 73 148 91 148 116 108 139 84 125Z" fill="#fff"/>
 </svg>
