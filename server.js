@@ -22,7 +22,8 @@ const MIME = {
   '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
-  '.xml': 'application/xml; charset=utf-8'
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8'
 };
 
 const leadWindows = new Map();
@@ -133,7 +134,9 @@ function serveFile(req, res, pathname) {
     '/rewards': 'rewards.html',
     '/rewards/': 'rewards.html',
     '/admin': 'admin.html',
-    '/admin/': 'admin.html'
+    '/admin/': 'admin.html',
+    '/privacy': 'privacy.html',
+    '/privacy/': 'privacy.html'
   };
   const requested = routes[pathname] || pathname.replace(/^\/+/, '');
   const resolved = path.resolve(ROOT, requested);
