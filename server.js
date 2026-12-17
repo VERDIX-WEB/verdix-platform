@@ -78,8 +78,8 @@ function readJson(req, maxBytes = 16384) {
 }
 
 function clientIp(req) {
-  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
-  return forwarded || req.socket.remoteAddress || 'unknown';
+  const forwarded = String(req.headers['x-forwarded-for'] || '').split(',').map(value => value.trim()).filter(Boolean);
+  return forwarded[forwarded.length - 1] || req.socket.remoteAddress || 'unknown';
 }
 
 function allowLead(ip) {
@@ -206,11 +206,11 @@ const server = http.createServer(async (req, res) => {
         sendJson(res, 400, { error: 'Estimated bin count is invalid.' });
         return;
       }
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.contact_email)) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.contact_email)) {
         sendJson(res, 400, { error: 'Enter a valid email address.' });
         return;
       }
-      if (!/^\\+[1-9]\\d{7,14}$/.test(payload.contact_phone)) {
+      if (!/^\+[1-9]\d{7,14}$/.test(payload.contact_phone)) {
         sendJson(res, 400, { error: 'Use a valid international phone number.' });
         return;
       }
