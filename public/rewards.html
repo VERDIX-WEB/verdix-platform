@@ -21,6 +21,31 @@
 .footer{border-top:1px solid var(--line);padding:23px 0 30px;color:var(--muted);font-size:.82rem}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:820px){.dashboard{grid-template-columns:1fr}.balance{min-height:210px}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.wrap{width:min(100% - 24px,1120px)}.nav{height:75px}.brand img{width:45px;height:45px}.hero{padding:27px 22px 30px;border-radius:23px}.hero h1{font-size:2.2rem}.hero p{font-size:.9rem}.card{padding:18px;border-radius:19px}.auth{margin:20px auto 45px}.steps,.cols{grid-template-columns:1fr}.step{min-height:0}.item{align-items:flex-start;flex-direction:column;gap:3px}.item small{white-space:normal}}
+
+/* RTL layout correction: keep the rewards page centered and prevent left drift */
+html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
+body{direction:rtl}
+.wrap{width:calc(100% - 32px);max-width:1120px;margin-inline:auto;margin-left:auto;margin-right:auto}
+.dashboard{direction:rtl;display:grid;grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;gap:18px}
+.dashboard>*{min-width:0;width:100%;max-width:100%}
+.balance{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-items:center;column-gap:20px;row-gap:2px}
+.balance>small:first-child{grid-column:1;grid-row:1}
+.balance strong{grid-column:1;grid-row:2;margin:2px 0;font-size:clamp(2.6rem,5vw,3.7rem)}
+.balance .member{grid-column:1;grid-row:3}
+.balance>small:nth-of-type(2){grid-column:2;grid-row:1 / span 2;align-self:center}
+.balance .btn{grid-column:2;grid-row:3;justify-self:end;margin:0}
+.content{width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+.content>*{min-width:0}
+.cols{width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.hero,.member-note{min-width:0;max-width:100%}
+.item span{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 24px);max-width:100%}
+ .balance{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+ .balance .btn{align-self:flex-start;margin-top:16px}
+ .cols{grid-template-columns:minmax(0,1fr)}
+}
+
 </style>
 </head>
 <body>
