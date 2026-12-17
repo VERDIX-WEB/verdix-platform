@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title"><title id="title">VERDIX symbol</title><defs><linearGradient id="g" x1="10" y1="10" x2="86" y2="86" gradientUnits="userSpaceOnUse"><stop stop-color="#a8e86b"/><stop offset="1" stop-color="#087e62"/></linearGradient></defs><rect width="96" height="96" rx="28" fill="#103b31"/><path d="M21 26 43 72c2 4 8 4 10 0l22-46" fill="none" stroke="url(#g)" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/><path d="M53 25c10-10 23-10 28-8-1 13-8 24-22 28-5 1-10 1-14 0 1-7 3-14 8-20Z" fill="#b8eb7d"/><path d="M46 57c4-7 11-13 22-17" fill="none" stroke="#103b31" stroke-linecap="round" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-labelledby="title desc">
+<title id="title">VERDIX</title><desc id="desc">VERDIX circular economy brand mark and wordmark</desc>
+<defs><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8eb7d"/><stop offset="1" stop-color="#087e62"/></linearGradient></defs>
+<rect x="0" y="0" width="92" height="92" rx="27" fill="#103b31"/>
+<path d="M23 24 43 68c2.7 6 10.2 6 13 0l20-44" fill="none" stroke="url(#leaf)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M48 50c2-17 18-29 31-29 0 17-9 29-25 33" fill="#b8eb7d"/>
+<path d="M50 57 68 39" stroke="#103b31" stroke-width="4" stroke-linecap="round"/>
+<text x="112" y="61" font-family="Arial,Helvetica,sans-serif" font-size="52" font-weight="900" letter-spacing="7" fill="#102d27">VERDIX</text>
+</svg>
