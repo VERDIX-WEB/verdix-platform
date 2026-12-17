@@ -78,7 +78,7 @@ $('verifyOtp').addEventListener('click',async()=>{
   const token=$('otp').value.trim();
   const fullName=$('fullName').value.trim();
   if(!currentPhone){status('أرسل رمز التحقق أولاً.',true);return;}
-  if(!/^\\d{6,8}$/.test(token)){status('أدخل رمز التحقق المكوّن من 6 إلى 8 أرقام.',true);return;}
+  if(!/^[0-9]{6,8}$/.test(token)){status('أدخل رمز التحقق المكوّن من 6 إلى 8 أرقام.',true);return;}
   $('verifyOtp').disabled=true;status('جارٍ التحقق من الرمز...');
   const {data,error}=await supabase.auth.verifyOtp({phone:currentPhone,token,type:'sms'});
   $('verifyOtp').disabled=false;
