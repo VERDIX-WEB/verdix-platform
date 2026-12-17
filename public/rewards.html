@@ -57,7 +57,7 @@ displayRows('deposits',deposits.data||[],x=>(x.material_code||'إيداع')+' ·
 displayRows('rewards',rewards.data||[],x=>(x.title_ar||x.title_en||'مكافأة')+' · '+x.points_cost+' نقطة','لا توجد مكافآت منشورة حاليًا.');
 displayRows('redemptions',redemptions.data||[],x=>(x.points_spent||0)+' نقطة · '+x.status,'لا توجد عمليات استبدال لهذا الحساب.');
 }
-$('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();$('dashboard').classList.add('hidden');$('authCard').classList.remove('hidden');status('تم تسجيل الخروج. أدخل بريدك الإلكتروني للدخول مجددًا.');status('تم تسجيل الخروج. أدخل بريدك الإلكتروني للدخول مجددًا.');});
+$('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();$('dashboard').classList.add('hidden');$('authCard').classList.remove('hidden');status('تم تسجيل الخروج. أدخل بريدك الإلكتروني للدخول مجددًا.');});
 init();
 </script>
 </body></html>
