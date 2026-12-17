@@ -29,3 +29,11 @@ jobs:
           curl -fsS http://127.0.0.1:10000/ >/dev/null
           curl -fsS http://127.0.0.1:10000/rewards >/dev/null
           curl -fsS http://127.0.0.1:10000/admin >/dev/null
+          curl -fsS http://127.0.0.1:10000/privacy >/dev/null
+          curl -fsS http://127.0.0.1:10000/robots.txt >/dev/null
+          curl -fsS http://127.0.0.1:10000/sitemap.xml >/dev/null
+          curl -fsS http://127.0.0.1:10000/site.webmanifest >/dev/null
+          STATUS=$(curl -sS -o /tmp/lead-response.json -w '%{http_code}' -X POST http://127.0.0.1:10000/api/company-leads -H 'Origin: http://127.0.0.1:10000' -H 'Content-Type: application/json' --data '{"companyName":"VERDIX QA","contactName":"QA Tester","email":"qa@example.com","phone":"+96891112233","companyType":"other","city":"Muscat","estimatedBins":7}')
+          test "$STATUS" = "503" || { cat /tmp/lead-response.json; echo "Expected 503 without Supabase env after valid payload; got $STATUS"; exit 1; }
+          STATUS=$(curl -sS -o /tmp/lead-invalid.json -w '%{http_code}' -X POST http://127.0.0.1:10000/api/company-leads -H 'Origin: http://127.0.0.1:10000' -H 'Content-Type: application/json' --data '{"companyName":"VERDIX QA","contactName":"QA Tester","email":"qa@example.com","phone":"+96891112233","companyType":"other","city":"Muscat","estimatedBins":-1}')
+          test "$STATUS" = "400" || { cat /tmp/lead-invalid.json; echo "Expected 400 for invalid estimatedBins; got $STATUS"; exit 1; }
