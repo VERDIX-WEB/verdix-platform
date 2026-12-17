@@ -82,6 +82,46 @@ body{background:radial-gradient(ellipse at 86% 12%,#e7f8f4 0,transparent 34%),va
 .hero-model .chip-bottom{bottom:66px;inset-inline-end:18px;inset-inline-start:auto}
 @media(max-width:640px){.hero-model{min-height:390px;padding:15px 10px}.hero-model model-viewer{height:310px}.model-footer{font-size:.63rem}.model-heading{font-size:.82rem}.hero-model .chip-top{top:55px;inset-inline-start:10px}.hero-model .chip-bottom{bottom:65px;inset-inline-end:8px}}
 
+
+/* Mobile homepage viewport alignment and horizontal overflow fix */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{position:relative}
+.container{width:calc(100% - 32px);max-width:1180px;margin-left:auto;margin-right:auto}
+.nav-shell,.nav,.nav-actions,.nav-links{min-width:0;max-width:100%}
+.hero,.hero-copy-block,.hero-model,.hero-art{min-width:0;max-width:100%}
+.hero{width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.hero-copy-block{width:100%;overflow-wrap:anywhere}
+.hero h1,.hero-copy{max-width:100%;overflow-wrap:break-word}
+.hero-model{width:100%;overflow:hidden;contain:layout paint}
+.hero-model model-viewer{width:100%;max-width:100%;min-width:0;height:420px;touch-action:pan-y}
+.hero-model:before,.hero-model:after{max-width:100%;pointer-events:none}
+.art-chip{max-width:calc(100% - 20px)}
+@media(max-width:930px){
+ .hero{grid-template-columns:minmax(0,1fr);width:100%;gap:24px}
+ .hero-copy-block,.hero-model{grid-column:1;width:100%}
+ .hero-model{min-height:420px}
+}
+@media(max-width:640px){
+ .container{width:calc(100% - 28px);max-width:100%}
+ .nav{width:100%;gap:8px}
+ .brand{min-width:0;gap:6px;letter-spacing:.08em}
+ .brand img{width:36px;height:36px}
+ .nav-actions{gap:6px;flex:0 0 auto}
+ .nav-actions .button{white-space:nowrap;padding:8px 10px;font-size:.72rem}
+ .language,.menu-toggle{padding:8px 10px}
+ .hero{padding:30px 0 42px;min-height:0}
+ .hero h1{font-size:clamp(2.45rem,11vw,3.6rem);line-height:1.08}
+ .hero-actions{width:100%;gap:8px}
+ .hero-actions .button{min-width:0;flex:1;padding:11px 10px;font-size:.78rem}
+ .hero-model{min-height:360px;padding:14px 9px;border-radius:24px}
+ .hero-model model-viewer{height:300px;max-height:300px}
+ .model-heading{gap:6px;padding-inline:4px;font-size:.78rem}
+ .model-heading small{font-size:.5rem}
+ .model-footer{flex-wrap:wrap;justify-content:center;text-align:center;font-size:.62rem}
+ .hero-model .chip-top{top:48px;inset-inline-start:8px}
+ .hero-model .chip-bottom{bottom:58px;inset-inline-end:8px}
+}
+
 </style>
 </head>
 <body>
