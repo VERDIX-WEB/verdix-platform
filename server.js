@@ -20,7 +20,9 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
-  '.ico': 'image/x-icon'
+  '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8'
 };
 
 const leadWindows = new Map();
@@ -32,6 +34,9 @@ function headers(res, type = 'application/json; charset=utf-8') {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  res.setHeader('Origin-Agent-Cluster', '?1');
+  if (process.env.RENDER_SERVICE_ID) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Content-Security-Policy',
@@ -177,6 +182,10 @@ const server = http.createServer(async (req, res) => {
     }
     try {
       const body = await readJson(req);
+      if (clean(body.website, 200)) {
+        sendJson(res, 400, { error: 'Invalid submission.' });
+        return;
+      }
       const payload = {
         company_name: clean(body.companyName, 160),
         contact_name: clean(body.contactName, 120),
@@ -193,8 +202,21 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       if (payload.estimated_bins !== null &&
-          (!Number.isInteger(payload.p_estimated_bins) || payload.p_estimated_bins < 0 || payload.p_estimated_bins > 100000)) {
+          (!Number.isSafeInteger(payload.estimated_bins) || payload.estimated_bins < 0 || payload.estimated_bins > 100000)) {
         sendJson(res, 400, { error: 'Estimated bin count is invalid.' });
+        return;
+      }
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(payload.contact_email)) {
+        sendJson(res, 400, { error: 'Enter a valid email address.' });
+        return;
+      }
+      if (!/^\\+[1-9]\\d{7,14}$/.test(payload.contact_phone)) {
+        sendJson(res, 400, { error: 'Use a valid international phone number.' });
+        return;
+      }
+      if (payload.company_name.length < 2 || payload.contact_name.length < 2 ||
+          payload.company_type.length < 2 || payload.city.length < 2) {
+        sendJson(res, 400, { error: 'Please enter valid company and contact details.' });
         return;
       }
       await submitCompanyLead(payload);
