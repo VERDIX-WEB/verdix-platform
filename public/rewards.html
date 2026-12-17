@@ -26,8 +26,8 @@
 <div id="phonePanel" class="hidden">
 <div class="field"><label for="country">الدولة</label><select id="country" autocomplete="country" style="border:1px solid var(--line);padding:12px;border-radius:12px;font:inherit;background:#fbfdfb"><option value="+968" selected>🇴🇲 عُمان (+968)</option><option value="+971">🇦🇪 الإمارات (+971)</option><option value="+966">🇸🇦 السعودية (+966)</option><option value="+974">🇶🇦 قطر (+974)</option><option value="+973">🇧🇭 البحرين (+973)</option><option value="+965">🇰🇼 الكويت (+965)</option><option value="+962">🇯🇴 الأردن (+962)</option><option value="+1">🇺🇸 الولايات المتحدة / كندا (+1)</option><option value="+44">🇬🇧 المملكة المتحدة (+44)</option><option value="+91">🇮🇳 الهند (+91)</option><option value="+92">🇵🇰 باكستان (+92)</option><option value="+63">🇵🇭 الفلبين (+63)</option></select></div>
 <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" placeholder="9XXXXXXXX" autocomplete="tel-national" inputmode="tel" maxlength="15"></div>
-<button class="btn" id="sendOtp" type="button" disabled>رمز الهاتف غير مفعّل بعد</button>
-<p class="muted" style="font-size:.8rem">سيتفعّل هذا الخيار بعد ربط مزوّد SMS في إعدادات Supabase Auth. لا نرسل رموزًا وهمية ولا نعرض نجاحًا غير حقيقي.</p>
+<button class="btn" id="sendOtp" type="button">إرسال رمز التحقق</button>
+<p class="muted" style="font-size:.8rem">سيتم إرسال رمز مؤقت إلى رقمك بعد تفعيل Vonage في إعدادات Supabase Auth.</p>
 </div>
 <div class="field hidden" id="otpField"><label for="otp">رمز التحقق</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز"></div>
 <div class="field hidden" id="nameField"><label for="fullName">الاسم الكامل</label><input id="fullName" maxlength="120" placeholder="الاسم"></div>
@@ -59,7 +59,35 @@ $('emailMode').addEventListener('click',()=>setMode('email'));
 $('phoneMode').addEventListener('click',()=>setMode('phone'));
 async function init(){try{const cfg=await fetch('/api/config').then(r=>r.json());if(!cfg.configured){status('إعداد اتصال قاعدة البيانات لم يكتمل على الخادم.',true);$('sendEmail').disabled=true;return;}supabase=createClient(cfg.supabaseUrl,cfg.publishableKey);supabase.auth.onAuthStateChange(async(event,session)=>{if(session?.user&&(event==='SIGNED_IN'||event==='INITIAL_SESSION'))await showDashboard(session.user);});const {data:{session}}=await supabase.auth.getSession();if(session)await showDashboard(session.user);else status('أدخل بريدك الإلكتروني للحصول على رابط دخول آمن.');}catch(e){status('تعذر تهيئة اتصال الحساب.',true);}}
 $('sendEmail').addEventListener('click',async()=>{const email=$('email').value.trim().toLowerCase();pendingName=$('emailName').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status('أدخل بريدًا إلكترونيًا صحيحًا.',true);return;}if(pendingName.length<2){status('أدخل اسمك الكامل.',true);return;}if(!supabase){status('اتصال قاعدة البيانات غير جاهز.',true);return;}$('sendEmail').disabled=true;status('جارٍ إرسال رابط الدخول...');const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/rewards',data:{full_name:pendingName}}});$('sendEmail').disabled=false;if(error){status('تعذر إرسال رابط الدخول: '+error.message,true);return;}status('تم طلب رابط الدخول. افتح بريدك واضغط الرابط لإكمال تسجيل الدخول.');});
-$('sendOtp').addEventListener('click',()=>status('لم يتم تفعيل مزوّد SMS بعد. استخدم تسجيل الدخول بالبريد مجانًا.',true));
+$('sendOtp').addEventListener('click',async()=>{
+  const dial=$('country').value;
+  const local=$('phone').value.replace(/[^0-9]/g,'').replace(/^0+/,'');
+  if(!/^[0-9]{7,12}$/.test(local)){status('أدخل رقم هاتف صحيحًا بدون رمز الدولة.',true);return;}
+  if(!supabase){status('اتصال قاعدة البيانات غير جاهز.',true);return;}
+  currentPhone=dial+local;
+  $('sendOtp').disabled=true;status('جارٍ إرسال رمز التحقق...');
+  const {error}=await supabase.auth.signInWithOtp({phone:currentPhone,options:{shouldCreateUser:true}});
+  $('sendOtp').disabled=false;
+  if(error){status('تعذر إرسال الرمز: '+error.message,true);return;}
+  $('otpField').classList.remove('hidden');
+  $('nameField').classList.remove('hidden');
+  $('verifyOtp').classList.remove('hidden');
+  status('تم طلب إرسال الرمز. تحقق من رسائلك النصية.');
+});
+$('verifyOtp').addEventListener('click',async()=>{
+  const token=$('otp').value.trim();
+  const fullName=$('fullName').value.trim();
+  if(!currentPhone){status('أرسل رمز التحقق أولاً.',true);return;}
+  if(!/^\\d{6,8}$/.test(token)){status('أدخل رمز التحقق المكوّن من 6 إلى 8 أرقام.',true);return;}
+  $('verifyOtp').disabled=true;status('جارٍ التحقق من الرمز...');
+  const {data,error}=await supabase.auth.verifyOtp({phone:currentPhone,token,type:'sms'});
+  $('verifyOtp').disabled=false;
+  if(error){status('تعذر التحقق من الرمز: '+error.message,true);return;}
+  if(data.user&&fullName.length>=2){
+    await supabase.auth.updateUser({data:{full_name:fullName}});
+  }
+  if(data.user) await showDashboard(data.user);
+});
 async function showDashboard(user){if(!supabase)return;$('authCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('memberName').textContent=user.user_metadata?.full_name||user.phone||user.email||'عضو VERDIX';const [balance,deposits,rewards,redemptions]=await Promise.all([
 supabase.from('points_ledger').select('points_delta').eq('user_id',user.id),
 supabase.from('deposits').select('id,material_code,measured_weight_kg,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(8),
