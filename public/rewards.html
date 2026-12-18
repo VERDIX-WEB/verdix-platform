@@ -46,6 +46,62 @@ body{direction:rtl}
  .cols{grid-template-columns:minmax(0,1fr)}
 }
 
+
+/* VERDIX member experience */
+.auth-intro{margin:6px 0 18px;font-size:.9rem}.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;background:#eef7f6;border-radius:14px;margin-bottom:18px}
+.mode-btn{border:0;border-radius:11px;padding:11px 8px;background:transparent;color:#66808f;font:inherit;font-size:.83rem;font-weight:850;cursor:pointer}
+.mode-btn.active{background:#fff;color:#087f72;box-shadow:0 3px 12px #0b31540e}
+.field select{width:100%;border:1px solid #d5e5e9;padding:14px 15px;border-radius:14px;font:inherit;background:#fbfefe;color:var(--ink);outline:none}
+.primary-btn{background:linear-gradient(110deg,#00a995,#087f77);box-shadow:0 9px 22px #00a99520}
+.otp-panel{margin-top:18px;padding:18px;border:1px solid #d8efea;background:#f4fbf9;border-radius:18px}
+.otp-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}.otp-icon{width:42px;height:42px;display:grid;place-items:center;background:#dff7f1;color:#008e7f;border-radius:13px;font-size:1.2rem}
+.otp-heading b,.otp-heading small{display:block}.otp-heading b{color:var(--navy);font-size:.9rem}.otp-heading small{font-size:.73rem;color:var(--muted);direction:ltr;text-align:right}
+.otp-input{text-align:center!important;letter-spacing:.45em;font-size:1.5rem!important;font-weight:900;max-width:240px;margin-inline:auto}
+.text-btn{border:0;background:none;color:#087f72;font:inherit;font-size:.83rem;font-weight:850;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 0}
+.danger-btn{color:#b34c4c}.auth-foot{line-height:1.8}
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:25px 0 65px;width:100%;max-width:100%}
+.member-welcome{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:26px 30px;border-radius:25px;background:linear-gradient(115deg,#092f55,#087d72);color:white;box-shadow:0 18px 50px #0b315418}
+.member-welcome:after{content:"";position:absolute;width:250px;height:250px;inset-inline-end:-95px;top:-145px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.welcome-copy{position:relative;z-index:1}.member-welcome h2{margin:7px 0 2px;font-size:clamp(1.4rem,3vw,2rem)}.member-welcome p{margin:0;color:#cce7e4;font-size:.88rem}
+.light-label{color:#a7eddd}.welcome-mark{position:relative;z-index:1;width:68px;height:68px;border-radius:20px;background:#fff;display:grid;place-items:center}.welcome-mark img{width:57px;height:57px;object-fit:contain}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.stat-card{position:relative;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:var(--shadow)}
+.stat-card small,.stat-card em{display:block;color:var(--muted);font-size:.77rem;font-style:normal}.stat-card strong{display:inline-block;color:var(--navy);font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.3;margin:7px 0 0;font-weight:950}.stat-card em{display:inline-block;margin-inline-start:6px;font-size:.7rem}.stat-icon{display:grid;place-items:center;width:37px;height:37px;background:#e4f7f3;color:#008f80;border-radius:12px;font-size:1.1rem;margin-bottom:12px}
+.points-stat{background:linear-gradient(145deg,#fff,#f0fbf7)}.points-stat strong{color:#009987}
+.dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.qr-card,.scan-card{min-width:0}
+.panel-title{align-items:flex-start}.panel-title h3{margin:2px 0 0;font-size:1.16rem}.small-copy{font-size:.82rem;line-height:1.8;margin:7px 0 15px}
+.qr-frame{width:242px;height:242px;max-width:100%;margin:10px auto 16px;border:1px solid #e2eded;border-radius:22px;background:#fff;display:grid;place-items:center}
+.qr-frame canvas{width:220px!important;height:220px!important;max-width:90%;max-height:90%}
+.member-code-line{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-top:1px solid #edf2f3;color:var(--muted);font-size:.78rem}
+.member-code-line b{font-family:ui-monospace,monospace;color:var(--navy);font-size:.76rem;overflow-wrap:anywhere}
+.full-btn{width:100%}.scan-badge{font-size:.7rem;font-weight:900;color:#078878;background:#e5f7f2;border-radius:999px;padding:5px 11px}
+.scan-visual{display:flex;align-items:center;gap:16px;padding:19px;border:1px dashed #b9dcd4;border-radius:18px;background:linear-gradient(135deg,#f6fbfa,#eaf8f4);margin:14px 0}
+.scan-corners{position:relative;flex:0 0 82px;width:82px;height:82px;background:#fff;border-radius:15px;display:grid;place-items:center}
+.scan-corners span{position:absolute;width:19px;height:19px;border:3px solid #00a995}
+.scan-corners span:nth-child(1){top:11px;left:11px;border-right:0;border-bottom:0}.scan-corners span:nth-child(2){top:11px;right:11px;border-left:0;border-bottom:0}.scan-corners span:nth-child(3){bottom:11px;left:11px;border-right:0;border-top:0}.scan-corners span:nth-child(4){bottom:11px;right:11px;border-left:0;border-top:0}
+.scan-qr-icon{font-size:1.5rem;color:#0a4762}.scan-visual b,.scan-visual small{display:block}.scan-visual b{color:var(--navy)}.scan-visual small{font-size:.73rem;color:var(--muted);line-height:1.65;margin-top:4px}
+.safe-note{font-size:.74rem;color:#577381;background:#f1f7f9;border-radius:12px;padding:11px 13px;line-height:1.7;margin-top:13px}
+.scan-result{margin-top:12px;padding:13px 14px;background:#eff8f6;border:1px solid #d4ece5;border-radius:13px;color:#0b635a;font-size:.83rem;line-height:1.7}
+.process-card h3{margin:5px 0 17px;color:var(--navy);font-size:1.2rem}
+.journey-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.journey-steps>div{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fbfdfd;min-width:0}
+.journey-steps span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#e3f7f2;color:#009483;font-weight:950;font-size:.7rem}
+.journey-steps b,.journey-steps small{display:block}.journey-steps b{font-size:.83rem;color:var(--navy);margin:8px 0 4px}.journey-steps small{font-size:.71rem;color:var(--muted);line-height:1.55}
+.dashboard-actions{display:flex;justify-content:flex-start}
+.scanner-modal{position:fixed;z-index:1000;inset:0;background:#071d30d9;display:grid;place-items:center;padding:18px}
+.scanner-dialog{width:min(460px,100%);background:#fff;border-radius:24px;padding:18px;box-shadow:0 28px 90px #0005}
+.scanner-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.scanner-top b,.scanner-top small{display:block}.scanner-top b{color:var(--navy)}.scanner-top small{font-size:.75rem;color:var(--muted)}
+.close-scanner{border:0;border-radius:50%;width:38px;height:38px;font-size:1.5rem;background:#eff6f5;color:#284b5d;cursor:pointer}
+#scannerVideo{display:block;width:100%;max-height:55vh;min-height:230px;object-fit:cover;border-radius:17px;background:#071d30}
+.scanner-hint{padding:10px 0 14px;font-size:.8rem;color:var(--muted);text-align:center}
+@media(max-width:760px){.dashboard-grid{grid-template-columns:minmax(0,1fr)}.journey-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .stats-grid{grid-template-columns:1fr 1fr}.stat-card{padding:15px}.stat-card:first-child{grid-column:1/-1}
+ .member-welcome{padding:22px 19px;border-radius:21px}.welcome-mark{width:55px;height:55px}.welcome-mark img{width:47px;height:47px}
+ .dashboard-grid{grid-template-columns:minmax(0,1fr)}.qr-frame{width:228px;height:228px}
+ .journey-steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.journey-steps>div{padding:11px}
+ .mode-btn{font-size:.76rem}.auth{margin:20px auto 45px}
+}
+
 </style>
 </head>
 <body>
@@ -53,56 +109,255 @@ body{direction:rtl}
 <header class="nav"><a class="brand" href="/" aria-label="VERDIX home"><img src="/assets/verdix-logo.svg" alt="VERDIX"><span>VERDIX<small>WASTE LESS. VALUE MORE.</small></span></a><a href="/">العودة للموقع ←</a></header>
 <section class="hero"><div class="eyebrow">VERDIX · REWARDS</div><h1>كل إيداع له قيمة.<br>وكل نقطة تقرّبك.</h1><p>تابع رصيدك، راجع إيداعاتك، واكتشف المكافآت المتاحة لك. رحلتك نحو تدوير أفضل تبدأ بخطوة بسيطة.</p><div class="hero-points"><span>♻ تدوير بوعي</span><span>✦ نقاط موثّقة</span><span>◎ مكافآت واضحة</span></div></section>
 <section id="authCard" class="card auth">
-<div class="section-label">عضويتك في VERDIX</div><h2>أهلاً بك في مجتمع يقدّر الموارد</h2>
-<p class="muted" style="margin:5px 0 18px;font-size:.9rem">أدخل اسمك وبريدك الإلكتروني، وسنرسل لك رابط دخول آمن للتحقق من ملكية البريد.</p>
-<div id="emailPanel">
-<div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email"></div>
-<div class="field"><label for="emailName">الاسم الكامل</label><input id="emailName" maxlength="120" placeholder="الاسم الكامل" autocomplete="name"></div>
-<button class="btn" id="sendEmail" style="width:100%">إرسال رابط الدخول ←</button>
-</div>
-<div class="msg" id="authMsg" role="status" aria-live="polite"></div>
-<div class="auth-foot muted">نحافظ على دقة رصيدك؛ لا نعرض نقاطًا أو إيداعات تجريبية على أنها بيانات حقيقية.</div>
+  <div class="section-label">VERDIX MEMBERSHIP</div>
+  <h2 id="authTitle">انضم إلى مجتمع VERDIX</h2>
+  <p id="authIntro" class="muted auth-intro">سجّل ببريدك الإلكتروني فقط. سنرسل لك رمز تحقق من 6 أرقام، دون الحاجة إلى رقم هاتف.</p>
+  <div class="mode-switch" role="tablist" aria-label="نوع الدخول">
+    <button type="button" class="mode-btn active" id="newMode">إنشاء حساب جديد</button>
+    <button type="button" class="mode-btn" id="loginMode">لدي حساب بالفعل</button>
+  </div>
+  <div id="signupFields">
+    <div class="field"><label for="emailName">الاسم الكامل</label><input id="emailName" maxlength="120" placeholder="اكتب اسمك الكامل" autocomplete="name" dir="auto"></div>
+    <div class="field"><label for="memberCity">المحافظة / المنطقة</label>
+      <select id="memberCity">
+        <option value="">اختر المحافظة</option>
+        <option>مسقط</option><option>ظفار</option><option>مسندم</option><option>البريمي</option>
+        <option>الداخلية</option><option>شمال الباطنة</option><option>جنوب الباطنة</option>
+        <option>شمال الشرقية</option><option>جنوب الشرقية</option><option>الظاهرة</option><option>الوسطى</option>
+      </select>
+    </div>
+  </div>
+  <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email"></div>
+  <button class="btn primary-btn" id="sendOtp" style="width:100%">إرسال رمز التحقق إلى البريد ←</button>
+  <div id="otpPanel" class="otp-panel hidden">
+    <div class="otp-heading"><span class="otp-icon">✉</span><div><b>تحقق من بريدك الإلكتروني</b><small id="otpSentTo">أرسلنا رمزًا من 6 أرقام إلى بريدك</small></div></div>
+    <div class="field"><label for="otpCode">رمز التحقق</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" dir="ltr" class="otp-input"></div>
+    <button class="btn primary-btn" id="verifyOtp" style="width:100%">تحقق وادخل إلى حسابي</button>
+    <button class="text-btn" id="changeEmail" type="button">تغيير البريد الإلكتروني</button>
+  </div>
+  <div class="msg" id="authMsg" role="status" aria-live="polite"></div>
+  <div class="auth-foot muted">نحافظ على خصوصية حسابك. لا تُضاف النقاط إلا بعد اعتماد إيداع حقيقي والتحقق من وزنه.</div>
 </section>
+
 <section id="dashboard" class="dashboard hidden">
-<aside class="card balance"><small>إجمالي رصيدك الحالي</small><strong id="balance">—</strong><div class="member" id="memberName">حساب VERDIX</div><small style="margin-top:5px">نقطة متاحة في حسابك</small><button class="btn secondary" id="signOut">تسجيل الخروج</button></aside>
-<div class="content">
-<section class="card"><div class="section-label">كيف تجمع نقاطك؟</div><h2 class="section-title">رحلة بسيطة من الإيداع إلى المكافأة</h2><p class="intro-copy">تُضاف النقاط بعد التحقق من المادة والوزن واعتماد عملية الإيداع.</p>
-<div class="steps">
-<div class="step"><span class="step-no">01</span><b>توجّه لنقطة تجميع</b><p>اختر نقطة مشاركة أو حاوية معتمدة عند توفرها.</p></div>
-<div class="step"><span class="step-no">02</span><b>سلّم المواد القابلة للتدوير</b><p>يتم تحديد نوع المادة وقياس وزنها الفعلي.</p></div>
-<div class="step"><span class="step-no">03</span><b>اعتماد ثم نقاط</b><p>بعد اعتماد العملية، تظهر نقاطك في رصيدك وسجل حسابك.</p></div>
-</div></section>
-<div class="member-note"><span class="symbol">▦</span><div><b>بطاقة العضوية والمسح بالـ QR</b><p>نعمل على تفعيل رمز العضوية ومسح الموظف داخل نقاط التجميع. لن تُحتسب النقاط بمجرد المسح؛ بل بعد تسجيل الإيداع واعتماده.</p></div></div>
-<div class="cols">
-<div class="card"><div class="panel-title"><h3>إيداعاتي</h3><span class="pill">آخر العمليات</span></div><div id="deposits" class="muted">لا توجد إيداعات بعد.</div></div>
-<div class="card"><div class="panel-title"><h3>المكافآت المتاحة</h3><span class="pill">كتالوج المكافآت</span></div><div id="rewards" class="muted">لا توجد مكافآت منشورة حاليًا.</div></div>
-</div>
-<div class="card"><div class="panel-title"><h3>سجل استبدال النقاط</h3><span class="pill">عمليات الاستبدال</span></div><div id="redemptions" class="muted">لا توجد عمليات استبدال بعد.</div></div>
-</div>
+  <section class="member-welcome">
+    <div class="welcome-copy">
+      <div class="section-label light-label">VERDIX MEMBER CARD</div>
+      <h2>مرحبًا، <span id="memberName">عضو VERDIX</span></h2>
+      <p id="memberRegion">عضويتك في رحلة تدوير أذكى</p>
+    </div>
+    <div class="welcome-mark"><img src="/assets/verdix-logo.svg" alt="VERDIX"></div>
+  </section>
+  <div class="stats-grid">
+    <article class="stat-card points-stat"><span class="stat-icon">✦</span><small>رصيد نقاطك</small><strong id="balance">—</strong><em>نقطة</em></article>
+    <article class="stat-card"><span class="stat-icon">♻</span><small>مرات التدوير المعتمدة</small><strong id="visitCount">—</strong><em>عملية موثّقة</em></article>
+    <article class="stat-card"><span class="stat-icon">🎁</span><small>المكافآت المستبدلة</small><strong id="redeemCount">—</strong><em>عملية استبدال</em></article>
+  </div>
+  <div class="dashboard-grid">
+    <section class="card qr-card">
+      <div class="panel-title"><div><div class="section-label">YOUR VERDIX ID</div><h3>رمز عضويتك</h3></div><span class="pill">خاص بحسابك</span></div>
+      <p class="muted small-copy">اعرض هذا الرمز لموظف نقطة التجميع ليتعرف على عضويتك ويربط الإيداع بحسابك.</p>
+      <div class="qr-frame"><canvas id="memberQr" width="220" height="220" aria-label="رمز عضوية VERDIX"></canvas></div>
+      <div class="member-code-line"><span>رقم العضوية</span><b id="memberCode">—</b></div>
+      <button class="btn secondary full-btn" id="downloadQr" type="button">تنزيل بطاقة QR</button>
+    </section>
+    <section class="card scan-card">
+      <div class="panel-title"><div><div class="section-label">SCAN A COLLECTION POINT</div><h3>امسح رمز نقطة التجميع</h3></div><span class="scan-badge">كاميرا</span></div>
+      <p class="muted small-copy">افتح الكاميرا ووجّهها إلى رمز QR المثبت على حاوية أو نقطة تجميع VERDIX.</p>
+      <div class="scan-visual"><div class="scan-corners"><span></span><span></span><span></span><span></span><div class="scan-qr-icon">▦</div></div><div><b>جاهز للمسح؟</b><small>يحتاج المتصفح إلى السماح باستخدام الكاميرا.</small></div></div>
+      <button class="btn primary-btn full-btn" id="openScanner" type="button"> <span>▦</span> فتح الكاميرا ومسح الرمز</button>
+      <div id="scanResult" class="scan-result hidden" role="status"></div>
+      <div class="safe-note">المسح يحدد نقطة التجميع فقط. لا يمنح نقاطًا تلقائيًا؛ تُحتسب النقاط بعد وزن المواد واعتماد الإيداع.</div>
+    </section>
+  </div>
+  <section class="card process-card">
+    <div class="section-label">YOUR RECYCLING JOURNEY</div><h3>كيف تتحول المواد إلى نقاط؟</h3>
+    <div class="journey-steps">
+      <div><span>01</span><b>اعرض رمز العضوية</b><small>يتعرف الموظف على حسابك.</small></div>
+      <div><span>02</span><b>سلّم المواد</b><small>تُحدد المادة ويُقاس الوزن.</small></div>
+      <div><span>03</span><b>اعتماد الإيداع</b><small>يراجع الموظف العملية ويعتمدها.</small></div>
+      <div><span>04</span><b>استلم نقاطك</b><small>يُحدّث رصيدك وسجل عملياتك.</small></div>
+    </div>
+  </section>
+  <div class="cols">
+    <div class="card"><div class="panel-title"><h3>إيداعاتي</h3><span class="pill">آخر العمليات</span></div><div id="deposits" class="empty">لا توجد إيداعات مسجلة بعد.</div></div>
+    <div class="card"><div class="panel-title"><h3>المكافآت المتاحة</h3><span class="pill">كتالوج المكافآت</span></div><div id="rewards" class="empty">لا توجد مكافآت منشورة حاليًا.</div></div>
+  </div>
+  <section class="card"><div class="panel-title"><h3>سجل استبدال النقاط</h3><span class="pill">عمليات الاستبدال</span></div><div id="redemptions" class="empty">لا توجد عمليات استبدال بعد.</div></section>
+  <div class="dashboard-actions"><button class="text-btn danger-btn" id="signOut" type="button">تسجيل الخروج</button></div>
 </section>
+
+<div id="scannerModal" class="scanner-modal hidden" aria-hidden="true">
+  <div class="scanner-dialog">
+    <div class="scanner-top"><div><b>مسح رمز نقطة التجميع</b><small>وجّه الكاميرا نحو رمز QR على الحاوية</small></div><button id="closeScanner" type="button" class="close-scanner" aria-label="إغلاق">×</button></div>
+    <video id="scannerVideo" playsinline muted></video>
+    <div class="scanner-hint" id="scannerHint">بانتظار تشغيل الكاميرا…</div>
+    <button id="stopScanner" type="button" class="btn secondary full-btn">إيقاف الكاميرا</button>
+  </div>
+</div>
 <footer class="footer"><div class="footer-inner"><span>© <span id="year"></span> VERDIX · Waste Less. Value More.</span><span>كل مادة لها قيمة، وكل خطوة تصنع فرقًا.</span></div></footer>
 </div>
 <script type="module">
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import QRCode from 'https://esm.sh/qrcode@1.5.4';
 document.getElementById('year').textContent=new Date().getFullYear();
 const $=id=>document.getElementById(id);
-let supabase=null,pendingName='';
-function status(message,error=false){$('authMsg').textContent=message;$('authMsg').style.color=error?'#a33':'var(--green)';}
-function displayRows(target,rows,formatter,empty){const el=$(target);el.replaceChildren();if(!rows||!rows.length){el.textContent=empty;el.className='empty';return;}el.className='';for(const row of rows){const item=document.createElement('div');item.className='item';const left=document.createElement('span');left.textContent=formatter(row);const right=document.createElement('small');right.className='muted';right.textContent=row.created_at?new Date(row.created_at).toLocaleDateString('ar-OM'):'';item.append(left,right);el.append(item);}}
-async function init(){try{const cfg=await fetch('/api/config').then(r=>r.json());if(!cfg.configured){status('إعداد اتصال قاعدة البيانات لم يكتمل على الخادم.',true);$('sendEmail').disabled=true;return;}supabase=createClient(cfg.supabaseUrl,cfg.publishableKey);supabase.auth.onAuthStateChange(async(event,session)=>{if(session?.user&&(event==='SIGNED_IN'||event==='INITIAL_SESSION'))await showDashboard(session.user);});const {data:{session}}=await supabase.auth.getSession();if(session)await showDashboard(session.user);else status('أدخل بريدك الإلكتروني للحصول على رابط دخول آمن.');}catch(e){status('تعذر تهيئة اتصال الحساب.',true);}}
-$('sendEmail').addEventListener('click',async()=>{const email=$('email').value.trim().toLowerCase();pendingName=$('emailName').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status('أدخل بريدًا إلكترونيًا صحيحًا.',true);return;}if(pendingName.length<2){status('أدخل اسمك الكامل.',true);return;}if(!supabase){status('اتصال قاعدة البيانات غير جاهز.',true);return;}$('sendEmail').disabled=true;status('جارٍ إرسال رابط الدخول...');const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:'https://verdix-platform.onrender.com/rewards',data:{full_name:pendingName}}});$('sendEmail').disabled=false;if(error){status('تعذر إرسال رابط الدخول: '+error.message,true);return;}status('تم إرسال رابط تحقق حقيقي إلى بريدك. افتح الرسالة واضغط الرابط لإكمال تسجيل الدخول.');});
-async function showDashboard(user){if(!supabase)return;$('authCard').classList.add('hidden');$('dashboard').classList.remove('hidden');$('memberName').textContent=user.user_metadata?.full_name||user.email||'عضو VERDIX';const [balance,deposits,rewards,redemptions]=await Promise.all([
-supabase.from('points_ledger').select('points_delta').eq('user_id',user.id),
-supabase.from('deposits').select('id,material_code,measured_weight_kg,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(8),
-supabase.from('rewards').select('id,title_ar,title_en,points_cost,created_at').eq('is_active',true).order('created_at',{ascending:false}).limit(8),
-supabase.from('reward_redemptions').select('id,points_spent,status,redemption_code,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(8)
-]);
-$('balance').textContent=balance.error?'—':(balance.data||[]).reduce((total,row)=>total+Number(row.points_delta||0),0).toLocaleString('ar-OM');
-displayRows('deposits',deposits.data||[],x=>(x.material_code||'إيداع')+' · '+(x.measured_weight_kg??'—')+' كجم · '+x.status,'لا توجد إيداعات مسجلة لهذا الحساب.');
-displayRows('rewards',rewards.data||[],x=>(x.title_ar||x.title_en||'مكافأة')+' · '+x.points_cost+' نقطة','لا توجد مكافآت منشورة حاليًا.');
-displayRows('redemptions',redemptions.data||[],x=>(x.points_spent||0)+' نقطة · '+x.status,'لا توجد عمليات استبدال لهذا الحساب.');
+let supabase=null,mode='signup',pendingEmail='',cameraStream=null,scanActive=false,activeUserId=null;
+function status(message,error=false){$('authMsg').textContent=message;$('authMsg').style.color=error?'#b23b3b':'var(--green)';}
+function setMode(next){
+ mode=next;
+ $('newMode').classList.toggle('active',mode==='signup');
+ $('loginMode').classList.toggle('active',mode==='login');
+ $('signupFields').classList.toggle('hidden',mode==='login');
+ $('authTitle').textContent=mode==='signup'?'انضم إلى مجتمع VERDIX':'مرحبًا بعودتك';
+ $('authIntro').textContent=mode==='signup'?'أدخل اسمك ومحافظتك وبريدك الإلكتروني لإنشاء عضويتك.':'أدخل بريدك الإلكتروني المسجل وسنرسل رمز تحقق للدخول إلى حسابك.';
+ $('sendOtp').textContent=mode==='signup'?'إنشاء الحساب وإرسال الرمز ←':'إرسال رمز الدخول إلى البريد ←';
+ status('');
 }
-$('signOut').addEventListener('click',async()=>{await supabase.auth.signOut();$('dashboard').classList.add('hidden');$('authCard').classList.remove('hidden');status('تم تسجيل الخروج. أدخل بريدك الإلكتروني للدخول مجددًا.');});
+$('newMode').addEventListener('click',()=>setMode('signup'));
+$('loginMode').addEventListener('click',()=>setMode('login'));
+$('changeEmail').addEventListener('click',()=>{$('otpPanel').classList.add('hidden');$('sendOtp').classList.remove('hidden');$('email').disabled=false;$('email').focus();status('يمكنك تعديل بريدك وإرسال رمز جديد.');});
+function formatDate(v){return v?new Date(v).toLocaleDateString('ar-OM',{year:'numeric',month:'short',day:'numeric'}):'';}
+function rows(target,data,format,empty){
+ const el=$(target);el.replaceChildren();
+ if(!data||!data.length){el.textContent=empty;el.className='empty';return;}
+ el.className='';
+ for(const row of data){const line=document.createElement('div');line.className='item';const title=document.createElement('span');title.textContent=format(row);const date=document.createElement('small');date.className='muted';date.textContent=formatDate(row.created_at);line.append(title,date);el.append(line);}
+}
+async function sendOtp(){
+ const email=$('email').value.trim().toLowerCase();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status('أدخل بريدًا إلكترونيًا صحيحًا.',true);return;}
+ const fullName=$('emailName').value.trim();
+ const city=$('memberCity').value.trim();
+ if(mode==='signup'&&fullName.length<2){status('أدخل اسمك الكامل.',true);return;}
+ if(mode==='signup'&&!city){status('اختر المحافظة أو المنطقة.',true);return;}
+ if(!supabase){status('الاتصال بالخدمة غير جاهز.',true);return;}
+ $('sendOtp').disabled=true;status('جارٍ إرسال رمز التحقق إلى بريدك…');
+ const options={shouldCreateUser:mode==='signup'};
+ if(mode==='signup')options.data={full_name:fullName,city,preferred_locale:'ar'};
+ const {error}=await supabase.auth.signInWithOtp({email,options});
+ $('sendOtp').disabled=false;
+ if(error){status('تعذر إرسال الرمز: '+error.message,true);return;}
+ pendingEmail=email;
+ $('email').disabled=true;
+ $('otpSentTo').textContent='أرسلنا رمز تحقق إلى '+email;
+ $('otpPanel').classList.remove('hidden');$('sendOtp').classList.add('hidden');$('otpCode').focus();
+ status('افتح بريدك الإلكتروني وأدخل رمز التحقق المكوّن من 6 أرقام.');
+}
+$('sendOtp').addEventListener('click',sendOtp);
+async function verifyOtp(){
+ const token=$('otpCode').value.replace(/\D/g,'');
+ if(!pendingEmail||!/^\d{6}$/.test(token)){status('أدخل رمز التحقق المكوّن من 6 أرقام.',true);return;}
+ $('verifyOtp').disabled=true;status('جارٍ التحقق من الرمز…');
+ const {data,error}=await supabase.auth.verifyOtp({email:pendingEmail,token,type:'email'});
+ $('verifyOtp').disabled=false;
+ if(error){status('تعذر التحقق: '+error.message,true);return;}
+ if(!data?.user){status('لم تكتمل جلسة الدخول. أعد المحاولة.',true);return;}
+ $('otpPanel').classList.add('hidden');status('تم التحقق بنجاح. جارٍ فتح عضويتك…');
+ await showDashboard(data.user);
+}
+$('verifyOtp').addEventListener('click',verifyOtp);
+$('otpCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)$('verifyOtp').focus();});
+async function getOrCreateProfile(user){
+ const {data:existing,error:readError}=await supabase.from('profiles').select('id,full_name,city,member_code').eq('id',user.id).maybeSingle();
+ if(readError)throw readError;
+ if(existing)return existing;
+ const metadata=user.user_metadata||{};
+ const name=String(metadata.full_name||'عضو VERDIX').trim().slice(0,120);
+ const city=String(metadata.city||'غير محددة').trim().slice(0,80);
+ const {data,error}=await supabase.from('profiles').upsert({id:user.id,full_name:name,city,preferred_locale:'ar'},{onConflict:'id'}).select('id,full_name,city,member_code').single();
+ if(error)throw error;
+ return data;
+}
+async function showDashboard(user){
+ if(!supabase||!user||activeUserId===user.id)return;
+ activeUserId=user.id;
+ $('authCard').classList.add('hidden');$('dashboard').classList.remove('hidden');
+ try{
+  const profile=await getOrCreateProfile(user);
+  $('memberName').textContent=profile.full_name||user.email||'عضو VERDIX';
+  $('memberRegion').textContent=(profile.city&&profile.city!=='غير محددة'?profile.city+' · ':'')+'عضويتك في مجتمع VERDIX';
+  $('memberCode').textContent=String(profile.member_code||'').slice(0,8).toUpperCase();
+  if(profile.member_code){await QRCode.toCanvas($('memberQr'),'VERDIX:MEMBER:'+profile.member_code,{width:220,margin:1,color:{dark:'#092f55',light:'#ffffff'},errorCorrectionLevel:'M'});}
+  const [ledger,deposits,rewards,redemptions]=await Promise.all([
+   supabase.from('points_ledger').select('points_delta').eq('user_id',user.id),
+   supabase.from('deposits').select('id,material_code,measured_weight_kg,status,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10),
+   supabase.from('rewards').select('id,title_ar,title_en,points_cost,created_at').eq('is_active',true).order('created_at',{ascending:false}).limit(10),
+   supabase.from('reward_redemptions').select('id,points_spent,status,redemption_code,created_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(10)
+  ]);
+  const points=(ledger.data||[]).reduce((sum,row)=>sum+Number(row.points_delta||0),0);
+  $('balance').textContent=ledger.error?'—':points.toLocaleString('ar-OM');
+  const verified=(deposits.data||[]).filter(x=>x.status==='verified');
+  $('visitCount').textContent=deposits.error?'—':verified.length.toLocaleString('ar-OM');
+  $('redeemCount').textContent=redemptions.error?'—':(redemptions.data||[]).length.toLocaleString('ar-OM');
+  rows('deposits',deposits.data||[],x=>(x.material_code||'إيداع')+' · '+(x.measured_weight_kg??'—')+' كجم · '+(x.status==='verified'?'معتمد':x.status==='pending'?'قيد المراجعة':x.status==='rejected'?'مرفوض':x.status),'لا توجد إيداعات مسجلة لهذا الحساب.');
+  rows('rewards',rewards.data||[],x=>(x.title_ar||x.title_en||'مكافأة')+' · '+x.points_cost+' نقطة','لا توجد مكافآت منشورة حاليًا.');
+  rows('redemptions',redemptions.data||[],x=>(x.points_spent||0)+' نقطة · '+(x.status==='issued'?'تم الإصدار':x.status),'لا توجد عمليات استبدال لهذا الحساب.');
+ }catch(e){console.error('VERDIX profile/dashboard error',e);status('تعذر تحميل بيانات العضوية. حدّث الصفحة أو حاول مجددًا.',true);}
+}
+$('downloadQr').addEventListener('click',()=>{const canvas=$('memberQr');const link=document.createElement('a');link.download='verdix-member-qr.png';link.href=canvas.toDataURL('image/png');link.click();});
+function parseBinCode(raw){
+ let value=String(raw||'').trim();
+ if(value.startsWith('VERDIX:BIN:'))return value.slice('VERDIX:BIN:'.length).trim();
+ if(value.startsWith('VERDIX-BIN:'))return value.slice('VERDIX-BIN:'.length).trim();
+ try{const obj=JSON.parse(value);if(obj?.type==='VERDIX_BIN'&&obj.code)return String(obj.code).trim();}catch{}
+ return value;
+}
+async function resolveBin(raw){
+ const code=parseBinCode(raw);
+ if(!code||code.length>100){$('scanResult').textContent='رمز غير صالح.';$('scanResult').classList.remove('hidden');return;}
+ $('scanResult').textContent='تمت قراءة الرمز. جارٍ التحقق من نقطة التجميع…';$('scanResult').classList.remove('hidden');
+ const {data,error}=await supabase.from('bins').select('id,code,name,status,city,address').eq('code',code).maybeSingle();
+ if(error){$('scanResult').textContent='تعذر التحقق من الرمز. حاول مرة أخرى.';return;}
+ if(!data){$('scanResult').textContent='هذا الرمز غير مسجل حاليًا ضمن نقاط VERDIX. لم تُنشأ أي عملية ولم تُضف نقاط.';return;}
+ const state=data.status==='active'?'نقطة نشطة':data.status==='full'?'الحاوية ممتلئة':'حالة النقطة: '+data.status;
+ $('scanResult').textContent='نقطة VERDIX: '+(data.name||data.code)+' · '+(data.city||'')+' · '+state+'. سلّم المواد للموظف لتسجيل الوزن واعتماد الإيداع.';
+}
+async function stopCamera(){
+ scanActive=false;
+ if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+ $('scannerVideo').srcObject=null;
+}
+async function openScanner(){
+ if(!navigator.mediaDevices?.getUserMedia){$('scanResult').textContent='المتصفح لا يدعم فتح الكاميرا هنا. استخدم متصفحًا حديثًا واتصال HTTPS.';$('scanResult').classList.remove('hidden');return;}
+ $('scannerModal').classList.remove('hidden');$('scannerModal').setAttribute('aria-hidden','false');$('scannerHint').textContent='جارٍ طلب إذن الكاميرا…';
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  const video=$('scannerVideo');video.srcObject=cameraStream;await video.play();
+  let detector=null,jsQR=null;
+  if('BarcodeDetector' in window){try{detector=new BarcodeDetector({formats:['qr_code']});}catch{}}
+  if(!detector){const mod=await import('https://esm.sh/jsqr@1.4.0');jsQR=mod.default||mod;}
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+  scanActive=true;$('scannerHint').textContent='وجّه الكاميرا إلى رمز QR الخاص بنقطة التجميع.';
+  const tick=async()=>{
+   if(!scanActive)return;
+   try{
+    if(video.readyState>=2){
+     let raw='';
+     if(detector){const found=await detector.detect(video);if(found.length)raw=found[0].rawValue;}
+     else{canvas.width=video.videoWidth;canvas.height=video.videoHeight;ctx.drawImage(video,0,0,canvas.width,canvas.height);const image=ctx.getImageData(0,0,canvas.width,canvas.height);const result=jsQR(image.data,image.width,image.height,{inversionAttempts:'attemptBoth'});if(result)raw=result.data;}
+     if(raw){await stopCamera();$('scannerModal').classList.add('hidden');$('scannerModal').setAttribute('aria-hidden','true');await resolveBin(raw);return;}
+    }
+   }catch(e){console.warn('QR scan frame failed',e);}
+   if(scanActive)requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+ }catch(e){await stopCamera();$('scannerHint').textContent=e.name==='NotAllowedError'?'لم تسمح للمتصفح باستخدام الكاميرا. غيّر إذن الكاميرا من إعدادات المتصفح.':'تعذر تشغيل الكاميرا: '+e.message;}
+}
+$('openScanner').addEventListener('click',openScanner);
+$('closeScanner').addEventListener('click',async()=>{await stopCamera();$('scannerModal').classList.add('hidden');$('scannerModal').setAttribute('aria-hidden','true');});
+$('stopScanner').addEventListener('click',async()=>{await stopCamera();$('scannerHint').textContent='تم إيقاف الكاميرا.';});
+$('signOut').addEventListener('click',async()=>{await stopCamera();await supabase.auth.signOut();activeUserId=null;$('dashboard').classList.add('hidden');$('authCard').classList.remove('hidden');$('email').disabled=false;$('sendOtp').classList.remove('hidden');$('otpPanel').classList.add('hidden');$('otpCode').value='';setMode('login');status('تم تسجيل الخروج. أدخل بريدك الإلكتروني للدخول مجددًا.');});
+async function init(){
+ try{
+  const cfg=await fetch('/api/config').then(r=>r.json());
+  if(!cfg.configured){status('إعداد اتصال قاعدة البيانات غير مكتمل على الخادم.',true);$('sendOtp').disabled=true;return;}
+  supabase=createClient(cfg.supabaseUrl,cfg.publishableKey);
+  supabase.auth.onAuthStateChange((event,session)=>{if(session?.user&&event!=='SIGNED_OUT')queueMicrotask(()=>showDashboard(session.user));});
+  const {data:{session}}=await supabase.auth.getSession();
+  if(session?.user)await showDashboard(session.user);
+ }catch(e){status('تعذر تهيئة اتصال الحساب.',true);console.error(e);}
+}
 init();
 </script>
 </body></html>
