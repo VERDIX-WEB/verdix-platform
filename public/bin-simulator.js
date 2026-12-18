@@ -61,7 +61,7 @@ if (modal && stage && openButton && closeButton && statusNode) {
   const language = () => document.documentElement.lang === 'en' ? 'en' : 'ar';
   const say = (key) => { statusNode.textContent = copy[language()][key] || ''; };
   const setItemsDisabled = (value) => {
-    itemButtons.forEach((button) => { button.disabled = value; });
+    itemButtons.forEach((button) => { button.disabled = value || depositedItems.length >= 12; });
     resetButton.disabled = value || depositedItems.length === 0;
   };
   const updateCount = () => {
@@ -326,11 +326,20 @@ if (modal && stage && openButton && closeButton && statusNode) {
     open = true;
     modal.hidden = false;
     document.body.classList.add('bin-sim-open');
-    loadingNode.hidden = false;
+    loadingNode.hidden = loaded;
     loadingNode.textContent = copy[language()].loading;
-    say('loading');
-    createRenderer();
-    resizeRenderer();
+    say(loaded ? 'ready' : 'loading');
+    try {
+      createRenderer();
+      resizeRenderer();
+    } catch (error) {
+      console.error('VERDIX 3D renderer could not start', error);
+      loadingNode.hidden = false;
+      loadingNode.textContent = copy[language()].failed;
+      say('failed');
+      setItemsDisabled(true);
+      return;
+    }
     if (!loaded) {
       setItemsDisabled(true);
       await loadModel();
