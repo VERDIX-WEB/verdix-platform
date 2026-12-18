@@ -16,6 +16,44 @@ jobs:
           node-version: 22
       - name: Check server syntax
         run: node --check server.js
+      - name: Check browser JavaScript and VERDIX interactions
+        run: |
+          node --check --input-type=module < public/bin-simulator.js
+          python3 - <<'PY'
+          import re
+          import subprocess
+          from pathlib import Path
+
+          for filename in ("public/index.html", "public/rewards.html", "public/admin.html"):
+              html = Path(filename).read_text(encoding="utf-8")
+              for index, match in enumerate(re.finditer(r"<script\\b([^>]*)>([\\s\\S]*?)</script>", html, re.IGNORECASE), 1):
+                  attrs, source = match.group(1), match.group(2)
+                  if re.search(r"""\\btype=["']module["']""", attrs, re.IGNORECASE) and not re.search(r"\\bsrc\\s*=", attrs, re.IGNORECASE):
+                      check = subprocess.run(
+                          ["node", "--check", "--input-type=module"],
+                          input=source, text=True, capture_output=True
+                      )
+                      if check.returncode:
+                          print(f"JavaScript syntax error in {filename} inline module #{index}")
+                          print(check.stderr)
+                          raise SystemExit(check.returncode)
+
+          homepage = Path("public/index.html").read_text(encoding="utf-8")
+          rewards = Path("public/rewards.html").read_text(encoding="utf-8")
+          assert 'src="/bin-simulator.js"' in homepage
+          assert 'id="binDemoOpen"' in homepage
+          assert homepage.count("\\nen:{") == 1, "Homepage EN dictionary should appear once"
+          assert 'id="binSimModal"' in homepage
+          assert 'id="bin-simulator"' not in homepage
+          assert "data-bin-item" in homepage
+          assert "Trap_Door_HINGED-1" in Path("public/bin-simulator.js").read_text(encoding="utf-8")
+          assert 'displayName.split(/\\s+/)[0]' in rewards
+          assert "هذا البريد مسجل بالفعل" in rewards
+          assert "shouldCreateUser:false" in rewards
+          assert 'maxlength="8"' in rewards
+          assert Path("public/assets/Carousel_Bin_Concept.glb").stat().st_size > 100_000
+          print("Browser modules, signup checks, first-name greeting, simulator and GLB asset passed.")
+          PY
       - name: Smoke test routes
         run: |
           node server.js &
