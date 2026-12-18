@@ -156,18 +156,18 @@ body{direction:rtl}
   <div class="dashboard-grid">
     <section class="card scan-card">
       <div class="panel-title"><div><div class="section-label">SMART BIN QR</div><h3>امسح رمز الحاوية الذكية</h3></div><span class="scan-badge">كاميرا</span></div>
-      <p class="muted small-copy">امسح رمز QR الموجود على حاوية VERDIX، ثم أودع مخلفاتك الإلكترونية داخلها. تتعرف المنصة على موقع الحاوية وتعرض حالة نقطة التجميع.</p>
+      <p class="muted small-copy">امسح رمز QR الموجود على حاوية VERDIX، ثم أودع المواد القابلة للتدوير داخلها. تتعرف المنصة على موقع الحاوية وتعرض حالة نقطة التجميع.</p>
       <div class="scan-visual"><div class="scan-corners"><span></span><span></span><span></span><span></span><div class="scan-qr-icon">▦</div></div><div><b>إيداعك يبدأ بمسح واحد</b><small>اسمح للمتصفح باستخدام الكاميرا ووجّهها إلى رمز QR المثبت على الحاوية.</small></div></div>
       <button class="btn primary-btn full-btn" id="openScanner" type="button"><span>▦</span> مسح QR للحاوية</button>
       <div id="scanResult" class="scan-result hidden" role="status" aria-live="polite"></div>
-      <div class="safe-note">لا تحتاج إلى إظهار رمز عضوية أو التعامل مع موظف. تُضاف النقاط بعد وصول قراءة موثوقة لنوع المخلفات ووزنها من الحاوية الذكية.</div>
+      <div class="safe-note">امسح رمز الحاوية بنفسك؛ وتُضاف النقاط بعد وصول قراءة موثوقة لنوع المادة ووزنها من الحاوية الذكية.</div>
     </section>
   </div>
   <section class="card process-card">
     <div class="section-label">YOUR RECYCLING JOURNEY</div><h3>كيف تتحول المواد إلى نقاط؟</h3>
     <div class="journey-steps">
       <div><span>01</span><b>امسح رمز الحاوية</b><small>تتعرف المنصة على نقطة التجميع وموقعها.</small></div>
-      <div><span>02</span><b>أودع مخلفاتك الإلكترونية</b><small>ضع المواد المسموح بها داخل الحاوية الذكية.</small></div>
+      <div><span>02</span><b>أودع المواد القابلة للتدوير</b><small>ضع المواد المسموح بها داخل الحاوية الذكية.</small></div>
       <div><span>03</span><b>اجمع نقاطك</b><small>تُحتسب النقاط حسب نوع المادة ووزنها بعد تأكيد قراءة الحاوية.</small></div>
     </div>
   </section>
@@ -250,13 +250,13 @@ async function verifyOtp(){
 $('verifyOtp').addEventListener('click',verifyOtp);
 $('otpCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)$('verifyOtp').focus();});
 async function getOrCreateProfile(user){
- const {data:existing,error:readError}=await supabase.from('profiles').select('id,full_name,city,member_code').eq('id',user.id).maybeSingle();
+ const {data:existing,error:readError}=await supabase.from('profiles').select('id,full_name,city').eq('id',user.id).maybeSingle();
  if(readError)throw readError;
  if(existing)return existing;
  const metadata=user.user_metadata||{};
  const name=String(metadata.full_name||'عضو VERDIX').trim().slice(0,120);
  const city=String(metadata.city||'غير محددة').trim().slice(0,80);
- const {data,error}=await supabase.from('profiles').upsert({id:user.id,full_name:name,city,preferred_locale:'ar'},{onConflict:'id'}).select('id,full_name,city,member_code').single();
+ const {data,error}=await supabase.from('profiles').upsert({id:user.id,full_name:name,city,preferred_locale:'ar'},{onConflict:'id'}).select('id,full_name,city').single();
  if(error)throw error;
  return data;
 }
@@ -304,7 +304,7 @@ async function resolveBin(raw){
   $('scanResult').textContent='تم التعرف على نقطة VERDIX: '+label+'. '+state+'. يرجى اختيار حاوية نشطة أخرى.';
   return;
  }
- $('scanResult').textContent='تم التعرف على حاوية VERDIX النشطة: '+label+'. يمكنك إيداع مخلفاتك الإلكترونية داخلها. ملاحظة: ربط حساس الوزن والتصنيف الآلي غير مفعّل بعد في هذه النسخة؛ لذلك لن تُضاف نقاط لهذا المسح وحده. ستُضاف النقاط عند وصول قراءة موثوقة للوزن ونوع المادة.';
+ $('scanResult').textContent='تم التعرف على حاوية VERDIX النشطة: '+label+'. يمكنك إيداع المخلفات القابلة للتدوير داخلها. ملاحظة: ربط حساس الوزن والتصنيف الآلي غير مفعّل بعد في هذه النسخة؛ لذلك لن تُضاف نقاط لهذا المسح وحده. ستُضاف النقاط عند وصول قراءة موثوقة للوزن ونوع المادة.';
 }
 async function stopCamera(){
  scanActive=false;
