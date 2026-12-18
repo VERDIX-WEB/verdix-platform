@@ -130,7 +130,7 @@ body{direction:rtl}
   <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email"></div>
   <button class="btn primary-btn" id="sendOtp" style="width:100%">إرسال رمز التحقق إلى البريد ←</button>
   <div id="otpPanel" class="otp-panel hidden">
-    <div class="otp-heading"><span class="otp-icon">✉</span><div><b>تحقق من بريدك الإلكتروني</b><small id="otpSentTo">أرسلنا رمزًا من 6 أرقام إلى بريدك</small></div></div>
+    <div class="otp-heading"><span class="otp-icon">✉</span><div><b>تحقق من بريدك الإلكتروني</b><small id="otpSentTo">أرسلنا رمز تحقق إلى بريدك</small></div></div>
     <div class="field"><label for="otpCode">رمز التحقق</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{6,8}" placeholder="00000000" dir="ltr" class="otp-input"></div>
     <button class="btn primary-btn" id="verifyOtp" style="width:100%">تحقق وادخل إلى حسابي</button>
     <button class="text-btn" id="changeEmail" type="button">تغيير البريد الإلكتروني</button>
@@ -218,7 +218,7 @@ function rows(target,data,format,empty){
 function isMissingUser(error){
  const code=String(error?.code||'').toLowerCase();
  const message=String(error?.message||'').toLowerCase();
- return code==='user_not_found'||code==='user-not-found'||/user not found|no user found|user does not exist/.test(message);
+ return code==='user_not_found'||code==='user-not-found'||/user not found|no user found|user does not exist|signups? not allowed for (this )?(instance|otp)/.test(message);
 }
 function isDuplicateUser(error){
  const code=String(error?.code||'').toLowerCase();
