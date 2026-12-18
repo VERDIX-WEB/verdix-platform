@@ -175,11 +175,12 @@ if (modal && stage && openButton && closeButton && statusNode) {
     const door = binModel.getObjectByName('Trap_Door_HINGED-1');
     if (!door || doorPivot) return;
 
-    // The supplied model's input flap is a separate GLB node.
-    // Re-parent it to a hinge pivot while preserving its world transform.
+    // The supplied GLB uses Y-up coordinates. The hatch plate spans Z=0.105..0.248
+    // at Y≈0.713; its hinge axis runs along X at the lower-Z edge.
+    // Re-parent it to that pivot while preserving the world transform.
     const pivot = new THREE.Group();
     pivot.name = 'VERDIX_Demo_Input_Hinge';
-    pivot.position.set(0.248, 0.713, 0);
+    pivot.position.set(0, 0.713, 0.105);
     binModel.add(pivot);
     pivot.attach(door);
     doorPivot = pivot;
@@ -247,7 +248,7 @@ if (modal && stage && openButton && closeButton && statusNode) {
     busy = true;
     setItemsDisabled(true);
     const item = createElectronicItem(type);
-    item.position.set(0.43, 0.96, 0.015);
+    item.position.set(0, 1.14, 0.22);
     item.rotation.set(0.15, Math.random() * 0.4, 0.25);
     scene.add(item);
 
@@ -259,10 +260,10 @@ if (modal && stage && openButton && closeButton && statusNode) {
       0.015 + ((stack % 2) ? 0.045 : -0.045)
     );
     const route = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0.43, 0.96, 0.015),
-      new THREE.Vector3(0.30, 0.91, 0.015),
-      new THREE.Vector3(0.17, 0.77, 0.015),
-      new THREE.Vector3(0.08, 0.55, 0.015),
+      new THREE.Vector3(0, 1.14, 0.22),
+      new THREE.Vector3(0, 0.98, 0.22),
+      new THREE.Vector3(0, 0.79, 0.18),
+      new THREE.Vector3(-0.08, 0.55, 0.10),
       target
     ]);
     activeDrop = {
@@ -275,7 +276,7 @@ if (modal && stage && openButton && closeButton && statusNode) {
       startRotation: item.rotation.clone(),
       completed: false
     };
-    if (doorPivot) doorPivot.rotation.z = 0;
+    if (doorPivot) doorPivot.rotation.set(0, 0, 0);
     say(type);
   }
 
@@ -290,7 +291,7 @@ if (modal && stage && openButton && closeButton && statusNode) {
     const progress = THREE.MathUtils.clamp((now - drop.start) / drop.duration, 0, 1);
     const openDoor = ease(progress / 0.20);
     const closeDoor = ease((progress - 0.72) / 0.20);
-    if (doorPivot) doorPivot.rotation.z = 0.78 * openDoor * (1 - closeDoor);
+    if (doorPivot) doorPivot.rotation.x = 0.88 * openDoor * (1 - closeDoor);
 
     const fallProgress = ease(progress);
     drop.item.position.copy(drop.route.getPoint(fallProgress));
