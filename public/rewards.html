@@ -131,7 +131,7 @@ body{direction:rtl}
   <button class="btn primary-btn" id="sendOtp" style="width:100%">إرسال رمز التحقق إلى البريد ←</button>
   <div id="otpPanel" class="otp-panel hidden">
     <div class="otp-heading"><span class="otp-icon">✉</span><div><b>تحقق من بريدك الإلكتروني</b><small id="otpSentTo">أرسلنا رمزًا من 6 أرقام إلى بريدك</small></div></div>
-    <div class="field"><label for="otpCode">رمز التحقق</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" dir="ltr" class="otp-input"></div>
+    <div class="field"><label for="otpCode">رمز التحقق</label><input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{6,8}" placeholder="00000000" dir="ltr" class="otp-input"></div>
     <button class="btn primary-btn" id="verifyOtp" style="width:100%">تحقق وادخل إلى حسابي</button>
     <button class="text-btn" id="changeEmail" type="button">تغيير البريد الإلكتروني</button>
   </div>
@@ -215,6 +215,24 @@ function rows(target,data,format,empty){
  el.className='';
  for(const row of data){const line=document.createElement('div');line.className='item';const title=document.createElement('span');title.textContent=format(row);const date=document.createElement('small');date.className='muted';date.textContent=formatDate(row.created_at);line.append(title,date);el.append(line);}
 }
+function isMissingUser(error){
+ const code=String(error?.code||'').toLowerCase();
+ const message=String(error?.message||'').toLowerCase();
+ return code==='user_not_found'||code==='user-not-found'||/user not found|no user found|user does not exist/.test(message);
+}
+function isDuplicateUser(error){
+ const code=String(error?.code||'').toLowerCase();
+ const message=String(error?.message||'').toLowerCase();
+ return code==='user_already_exists'||code==='email_exists'||/already registered|already exists|user exists/.test(message);
+}
+function showOtpFor(email,messageText){
+ pendingEmail=email;
+ $('email').disabled=true;
+ $('otpSentTo').textContent='أرسلنا رمز تحقق إلى '+email;
+ $('otpPanel').classList.remove('hidden');$('sendOtp').classList.add('hidden');
+ $('otpCode').value='';$('otpCode').focus();
+ status(messageText);
+}
 async function sendOtp(){
  const email=$('email').value.trim().toLowerCase();
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status('أدخل بريدًا إلكترونيًا صحيحًا.',true);return;}
@@ -223,22 +241,66 @@ async function sendOtp(){
  if(mode==='signup'&&fullName.length<2){status('أدخل اسمك الكامل.',true);return;}
  if(mode==='signup'&&!city){status('اختر المحافظة أو المنطقة.',true);return;}
  if(!supabase){status('الاتصال بالخدمة غير جاهز.',true);return;}
- $('sendOtp').disabled=true;status('جارٍ إرسال رمز التحقق إلى بريدك…');
- const options={shouldCreateUser:mode==='signup'};
- if(mode==='signup')options.data={full_name:fullName,city,preferred_locale:'ar'};
- const {error}=await supabase.auth.signInWithOtp({email,options});
- $('sendOtp').disabled=false;
- if(error){status('تعذر إرسال الرمز: '+error.message,true);return;}
- pendingEmail=email;
- $('email').disabled=true;
- $('otpSentTo').textContent='أرسلنا رمز تحقق إلى '+email;
- $('otpPanel').classList.remove('hidden');$('sendOtp').classList.add('hidden');$('otpCode').focus();
- status('افتح بريدك الإلكتروني وأدخل رمز التحقق المكوّن من 6 أرقام.');
+ $('sendOtp').disabled=true;
+ status(mode==='signup'?'جارٍ التحقق من البريد ثم إرسال رمز التسجيل…':'جارٍ إرسال رمز الدخول إلى بريدك…');
+
+ try{
+  if(mode==='signup'){
+   // First ask Supabase to send a sign-in OTP without creating a user.
+   // If it succeeds, this email already belongs to an account.
+   const existing=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+   if(!existing.error){
+    $('sendOtp').disabled=false;
+    setMode('login');
+    showOtpFor(email,'هذا البريد مسجل بالفعل. أرسلنا لك رمز الدخول؛ أدخله للمتابعة إلى حسابك.');
+    return;
+   }
+   if(!isMissingUser(existing.error)){
+    $('sendOtp').disabled=false;
+    status('تعذر التحقق من البريد الآن. '+(isDuplicateUser(existing.error)?'هذا البريد مسجل بالفعل؛ اختر تسجيل الدخول.':'حاول مرة أخرى بعد التأكد من البريد.'),true);
+    if(isDuplicateUser(existing.error))setMode('login');
+    return;
+   }
+   // Only create an account after the no-existing-user check.
+   const created=await supabase.auth.signInWithOtp({
+    email,
+    options:{shouldCreateUser:true,data:{full_name:fullName,city,preferred_locale:'ar'}}
+   });
+   $('sendOtp').disabled=false;
+   if(created.error){
+    if(isDuplicateUser(created.error)){
+     setMode('login');
+     status('هذا البريد مسجل بالفعل. اختر «لدي حساب بالفعل» لتسجيل الدخول.',true);
+    }else{
+     status('تعذر إنشاء الحساب: '+created.error.message,true);
+    }
+    return;
+   }
+   showOtpFor(email,'أرسلنا رمز إنشاء الحساب إلى بريدك. أدخل الرمز كما وصلك تمامًا.');
+   return;
+  }
+
+  const result=await supabase.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+  $('sendOtp').disabled=false;
+  if(result.error){
+   if(isMissingUser(result.error)){
+    status('هذا البريد غير مسجل بعد. اختر «إنشاء حساب جديد» أولاً.',true);
+   }else{
+    status('تعذر إرسال رمز الدخول. تحقق من البريد وحاول مرة أخرى.',true);
+   }
+   return;
+  }
+  showOtpFor(email,'أدخل رمز الدخول الذي وصلك إلى بريدك الإلكتروني.');
+ }catch(error){
+  $('sendOtp').disabled=false;
+  console.error('VERDIX OTP request failed',error);
+  status('حدث خطأ أثناء الاتصال بخدمة الحسابات. حاول مرة أخرى.',true);
+ }
 }
 $('sendOtp').addEventListener('click',sendOtp);
 async function verifyOtp(){
  const token=$('otpCode').value.replace(/\D/g,'');
- if(!pendingEmail||!/^\d{6}$/.test(token)){status('أدخل رمز التحقق المكوّن من 6 أرقام.',true);return;}
+ if(!pendingEmail||!/^\d{6,8}$/.test(token)){status('أدخل رمز التحقق كما وصلك (من 6 إلى 8 أرقام).',true);return;}
  $('verifyOtp').disabled=true;status('جارٍ التحقق من الرمز…');
  const {data,error}=await supabase.auth.verifyOtp({email:pendingEmail,token,type:'email'});
  $('verifyOtp').disabled=false;
@@ -248,7 +310,7 @@ async function verifyOtp(){
  await showDashboard(data.user);
 }
 $('verifyOtp').addEventListener('click',verifyOtp);
-$('otpCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6);if(e.target.value.length===6)$('verifyOtp').focus();});
+$('otpCode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,8);});
 async function getOrCreateProfile(user){
  const {data:existing,error:readError}=await supabase.from('profiles').select('id,full_name,city').eq('id',user.id).maybeSingle();
  if(readError)throw readError;
@@ -266,7 +328,8 @@ async function showDashboard(user){
  $('authCard').classList.add('hidden');$('dashboard').classList.remove('hidden');
  try{
   const profile=await getOrCreateProfile(user);
-  $('memberName').textContent=profile.full_name||user.email||'عضو VERDIX';
+  const displayName=String(profile.full_name||user.email||'عضو VERDIX').trim();
+  $('memberName').textContent=displayName.split(/\s+/)[0]||'عضو VERDIX';
   $('memberRegion').textContent=(profile.city&&profile.city!=='غير محددة'?profile.city+' · ':'')+'عضويتك في مجتمع VERDIX';
   const [ledger,deposits,rewards,redemptions]=await Promise.all([
    supabase.from('points_ledger').select('points_delta').eq('user_id',user.id),
