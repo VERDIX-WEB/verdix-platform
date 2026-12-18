@@ -32,7 +32,7 @@ body{background:radial-gradient(ellipse at 86% 12%,#e7f8f4 0,transparent 34%),va
 .button{background:#00a995;box-shadow:0 8px 20px #00a99520}.button:hover{background:#008f80}.button.secondary{background:#fff;border-color:#dce8ee;color:#12345a}
 .announcement{background:#092f55}.announcement b{color:#7ee0d1}
 .hero-redesign{min-height:620px;padding:70px 0 84px;grid-template-columns:1fr 1fr;gap:40px}
-.hero-overline{font-size:.84rem;font-weight:850;letter-spacing:.12em;color:#00a995;margin:24px 0 -12px}
+.hero-overline{font-size:.84rem;font-weight:850;letter-spacing:.12em;color:#00a995;margin:16px 0 12px}
 .hero h1{color:#102d4d;font-size:clamp(3rem,6.1vw,5.3rem);line-height:1.04;letter-spacing:-.055em}
 .hero h1 span{color:#00a995}
 .hero-copy{color:#526b80;max-width:560px;font-size:1.12rem}
@@ -160,9 +160,23 @@ body{position:relative}
 
 /* Use the complete supplied VERDIX wordmark in the navigation */
 .brand-wordmark{display:flex;align-items:center;gap:0;letter-spacing:0;flex:0 0 auto}
-.brand-wordmark img{display:block;width:190px;height:70px;max-width:100%;object-fit:contain;object-position:right center}
-@media(max-width:640px){.brand-wordmark img{width:142px;height:53px}.nav{gap:6px}}
+.brand-wordmark img{display:block;width:172px;height:64px;max-width:100%;object-fit:contain;object-position:right center}
+@media(max-width:640px){.brand-wordmark img{width:126px;height:48px}.nav{gap:6px}}
 
+/* Final hero spacing guard: prevent the heading, copy and buttons from touching on narrow screens. */
+.hero-copy-block{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.hero-overline{line-height:1.6;margin-block:14px 10px}
+.hero h1{line-height:1.12;margin-block:8px 16px}
+.hero-copy{line-height:1.9;margin-block:0 18px}
+.hero-actions{margin-block:18px 20px;row-gap:10px}
+@media(max-width:640px){
+ .brand-wordmark img{width:126px;height:46px}
+ .hero-copy-block{gap:0}
+ .hero-overline{margin-block:10px 8px}
+ .hero h1{line-height:1.16;margin-block:7px 14px}
+ .hero-copy{line-height:1.85;margin-block:0 16px}
+ .hero-actions{margin-block:16px 18px}
+}
 </style>
 </head>
 <body>
