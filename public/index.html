@@ -156,6 +156,12 @@ body{position:relative}
  .journey-no{top:14px;inset-inline-end:13px;font-size:.66rem}
 }
 
+
+/* Use the complete supplied VERDIX wordmark in the navigation */
+.brand-wordmark{display:flex;align-items:center;gap:0;letter-spacing:0;flex:0 0 auto}
+.brand-wordmark img{display:block;width:190px;height:70px;max-width:100%;object-fit:contain;object-position:right center}
+@media(max-width:640px){.brand-wordmark img{width:142px;height:53px}.nav{gap:6px}}
+
 </style>
 </head>
 <body>
@@ -163,7 +169,7 @@ body{position:relative}
 <div class="announcement"><div class="container inner"><b>OMAN · CIRCULAR FUTURE</b><span data-i18n="announcement">حلقة تدوير أذكى تبدأ من كل واحد فينا</span></div></div>
 <div class="nav-shell">
 <header class="container nav">
-<a class="brand" href="/" aria-label="VERDIX home"><img src="/assets/verdix-logo.svg" alt=""><span>VERDIX<small>WASTE LESS. VALUE MORE.</small></span></a>
+<a class="brand brand-wordmark" href="/" aria-label="VERDIX home"><img src="/assets/verdix-brand.svg" alt="VERDIX — Waste Less. Value More."></a>
 <nav class="nav-links" id="navLinks" aria-label="Main navigation">
 <a href="#how" data-i18n="navHow">كيف تعمل</a><a href="#impact" data-i18n="navImpact">الأثر</a><a href="#business" data-i18n="navBusiness">للشركات</a><a href="/rewards" data-i18n="navRewards">نقاطي ومكافآتي</a>
 </nav>
