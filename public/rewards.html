@@ -289,7 +289,7 @@ async function showDashboard(user){
   $('balance').textContent=ledger.error?'—':points.toLocaleString('ar-OM');
   const verified=(deposits.data||[]).filter(x=>x.status==='verified');
   $('visitCount').textContent=deposits.error?'—':verified.length.toLocaleString('ar-OM');
-  $('redeemCount').textContent=redemptions.error?'—':(redemptions.data||[]).length.toLocaleString('ar-OM');
+  $('redeemCount').textContent=redemptions.error?'—':(redemptions.data||[]).filter(x=>['issued','used'].includes(x.status)).length.toLocaleString('ar-OM');
   rows('deposits',deposits.data||[],x=>(x.material_code||'إيداع')+' · '+(x.measured_weight_kg??'—')+' كجم · '+(x.status==='verified'?'معتمد':x.status==='pending'?'قيد المراجعة':x.status==='rejected'?'مرفوض':x.status),'لا توجد إيداعات مسجلة لهذا الحساب.');
   rows('rewards',rewards.data||[],x=>(x.title_ar||x.title_en||'مكافأة')+' · '+x.points_cost+' نقطة','لا توجد مكافآت منشورة حاليًا.');
   rows('redemptions',redemptions.data||[],x=>(x.points_spent||0)+' نقطة · '+(x.status==='issued'?'تم الإصدار':x.status),'لا توجد عمليات استبدال لهذا الحساب.');
