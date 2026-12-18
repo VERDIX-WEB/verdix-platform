@@ -20,6 +20,7 @@ const MIME = {
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.glb': 'model/gltf-binary',
   '.ico': 'image/x-icon',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
@@ -38,13 +39,13 @@ function headers(res, type = 'application/json; charset=utf-8') {
   res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
   res.setHeader('Origin-Agent-Cluster', '?1');
   if (process.env.RENDER_SERVICE_ID) res.setHeader('Strict-Transport-Security', 'max-age=31536000');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
   res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
   res.setHeader('Content-Security-Policy',
     "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; " +
-    "script-src 'self' 'unsafe-inline' https://esm.sh; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; " +
+    "script-src 'self' 'unsafe-inline' https://esm.sh https://ajax.googleapis.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; " +
     "img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://esm.sh; " +
-    "frame-src https://verdix-bin.netlify.app; form-action 'self'; upgrade-insecure-requests");
+    "frame-src 'none'; form-action 'self'; upgrade-insecure-requests");
 }
 
 function sendJson(res, status, payload) {
